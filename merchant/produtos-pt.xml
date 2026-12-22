@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">
+  <channel>
+    <title>André Carmo: Serviços</title>
+    <link>https://andrecarmo.pt/consultoria.html</link>
+    <description>Serviços de André Carmo com preço publicado em andrecarmo.pt. Língua: português. País: Portugal. Moeda: EUR.</description>
+    <language>pt-PT</language>
+    <item>
+      <g:id>presenca-digital-48h</g:id>
+      <title>Presença Digital em 48 Horas: Página Própria para o Negócio</title>
+      <description>Faço uma página própria para negócios que vivem do Instagram, do Facebook e do telefone. Preço desde 290 €, fechado na proposta antes de começar. Começo por uma maquete privada, sem custo, feita a partir do perfil público do negócio. O pagamento só acontece depois de aprovar a maquete. Se o cliente não gostar, não paga nada e a maquete é apagada. Depois de aprovada e com as fotografias escolhidas, a página fica online em 48 horas. Inclui serviços, preços, horário e mapa, botões para ligar e para falar no WhatsApp, ligação ao perfil do Google, domínio .pt registado em nome do negócio e uma ronda de alterações. É pensada primeiro para telemóvel. Ficam a cargo do cliente o custo anual do domínio e 3 a 5 fotografias. A manutenção é opcional, com preço indicado na proposta.</description>
+      <link>https://andrecarmo.pt/presenca-digital.html</link>
+      <g:image_link>https://andrecarmo.pt/images/hero-tech.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>290.00 EUR</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>André Carmo</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+    </item>
+    <item>
+      <g:id>lead-60-segundos</g:id>
+      <title>Lead em 60 Segundos: Resposta no WhatsApp, Qualificação e Marcação</title>
+      <description>Para negócios que já fazem anúncios. Cada contacto que chega por anúncio ou formulário recebe resposta no WhatsApp em menos de um minuto, é qualificado e, se fizer sentido, sai com marcação. O preço indicado é o de arranque, desde 490 €. Acresce uma mensalidade de 99 €, que inclui alojamento, manutenção e ajustes. Preço de fundador até 28 de janeiro de 2027: arranque a 290 €, com início em fevereiro. As taxas por mensagem cobradas pela Meta, quando existem, são faturadas ao custo.</description>
+      <link>https://andrecarmo.pt/consultoria.html#precos</link>
+      <g:image_link>https://andrecarmo.pt/images/hero-tech.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>490.00 EUR</g:price>
+      <g:sale_price>290.00 EUR</g:sale_price>
+      <g:sale_price_effective_date>2026-12-22T00:00+0000/2027-01-28T23:59+0000</g:sale_price_effective_date>
+      <g:condition>new</g:condition>
+      <g:brand>André Carmo</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+    </item>
+  </channel>
+</rss>
