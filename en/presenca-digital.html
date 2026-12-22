@@ -904,29 +904,57 @@
         section.pd-final { text-align: center; padding: 4rem 0; }
         .pd-final .pd-btns { justify-content: center; }
         @media (max-width: 760px) { .pd-price { grid-template-columns: 1fr; } section.pd-hero { padding-top: 6.5rem; } }
+
+        /* ===== Faixa do hub ===== */
+        :root { --strip-h: 34px; }
+        body { padding-top: var(--strip-h); }
+        .brandstrip {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1100;
+            height: var(--strip-h);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.35rem;
+            background: #000d1f;
+            border-bottom: 1px solid rgba(0, 212, 255, 0.18);
+            font-size: 0.75rem;
+            color: var(--text-gray);
+        }
+        .brandstrip a { color: var(--electric-blue); text-decoration: none; font-weight: 600; }
+        .brandstrip a:hover { text-decoration: underline; }
+        .brandstrip a:focus-visible { outline: 2px solid var(--electric-blue); outline-offset: 2px; }
+        nav { top: var(--strip-h); }
+        .hero { min-height: calc(100vh - var(--strip-h)); }
+        @media (max-width: 560px) { :root { --strip-h: 30px; } }
     </style>
 </head>
 <body>
+    <div class="brandstrip">A project by <a href="index.html">André Carmo</a></div>
+
     <nav id="navbar">
         <div class="nav-container">
-            <a href="index.html" class="logo">
+            <a href="consultoria.html" class="logo">
                 <i class="fas fa-lightbulb"></i>
                 André Carmo
             </a>
             <ul class="nav-links">
-                <li><a href="index.html#inicio">Home</a></li>
-                <li><a href="index.html#sobre">About</a></li>
+                <li><a href="consultoria.html#inicio">Home</a></li>
+                <li><a href="consultoria.html#sobre">About</a></li>
                 <li class="nav-dropdown">
-                    <a href="index.html#servicos" class="nav-dropdown-toggle">Clients <i class="fas fa-chevron-down"></i></a>
+                    <a href="consultoria.html#servicos" class="nav-dropdown-toggle">Clients <i class="fas fa-chevron-down"></i></a>
                     <ul class="nav-dropdown-menu">
-                        <li><a href="index.html#servicos">What I Solve</a></li>
-                        <li><a href="index.html#sectores">By Sector</a></li>
+                        <li><a href="consultoria.html#servicos">What I Solve</a></li>
+                        <li><a href="consultoria.html#sectores">By Sector</a></li>
                     </ul>
                 </li>
                 <li><a href="presenca-digital.html" aria-current="page" style="color: var(--electric-blue);">Websites in 48h</a></li>
-                <li><a href="index.html#portfolio">Portfolio</a></li>
-                <li><a href="index.html#precos">Pricing</a></li>
-                <li><a href="index.html#contactos">Contact</a></li>
+                <li><a href="consultoria.html#portfolio">Portfolio</a></li>
+                <li><a href="consultoria.html#precos">Pricing</a></li>
+                <li><a href="consultoria.html#contactos">Contact</a></li>
             </ul>
             <div class="lang-switch">
                 <span class="lang-switch-label">Select language</span>
@@ -1041,7 +1069,7 @@
                         <li><i class="fas fa-check"></i>Ongoing support</li>
                     </ul>
                     <br>
-                    <a href="index.html#contactos" class="btn btn-primary"><i class="fas fa-paper-plane"></i> Request a free proposal</a>
+                    <a href="consultoria.html#contactos" class="btn btn-primary"><i class="fas fa-paper-plane"></i> Request a free proposal</a>
                 </div>
             </div>
         </div>
@@ -1054,7 +1082,7 @@
             <details><summary>Who owns the domain?</summary><p>Your business. It is registered in your name and you can take it wherever you want.</p></details>
             <details><summary>What if I don't like the mock-up?</summary><p>You pay nothing. The mock-up is deleted and is not published anywhere.</p></details>
             <details><summary>How long does it take?</summary><p>The mock-up is ready in a few days. Once you approve it and send the photos, the website goes live in 48 hours.</p></details>
-            <details><summary>Who am I?</summary><p>André Carmo, an engineer with 30 years in technology, based in Rio Tinto. I work with small businesses in the Porto area on websites and customer-service automation. <a href="index.html#sobre">Learn more</a>.</p></details>
+            <details><summary>Who am I?</summary><p>André Carmo, an engineer with 30 years in technology, based in Rio Tinto. I work with small businesses in the Porto area on websites and customer-service automation. <a href="consultoria.html#sobre">Learn more</a>.</p></details>
         </div>
     </section>
 
@@ -1073,7 +1101,7 @@
     <footer>
         <div class="footer-content">
             <div class="footer-brand">
-                <a href="index.html" class="logo">
+                <a href="consultoria.html" class="logo">
                     <i class="fas fa-robot"></i>
                     André Carmo
                 </a>
@@ -1090,12 +1118,12 @@
             <div class="footer-links">
                 <h4>Quick Links</h4>
                 <ul>
-                    <li><a href="index.html#inicio">Home</a></li>
-                    <li><a href="index.html#sobre">About</a></li>
-                    <li><a href="index.html#servicos">Clients</a></li>
+                    <li><a href="consultoria.html#inicio">Home</a></li>
+                    <li><a href="consultoria.html#sobre">About</a></li>
+                    <li><a href="consultoria.html#servicos">Clients</a></li>
                     <li><a href="presenca-digital.html">Websites in 48h</a></li>
-                <li><a href="index.html#portfolio">Portfolio</a></li>
-                    <li><a href="index.html#precos">Pricing</a></li>
+                <li><a href="consultoria.html#portfolio">Portfolio</a></li>
+                    <li><a href="consultoria.html#precos">Pricing</a></li>
                 </ul>
             </div>
             <div class="footer-links">

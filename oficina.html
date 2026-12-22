@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>O que construo quando ninguém me pede | André Carmo</title>
+    <meta name="description" content="Mini-projetos de André Carmo: apps pequenas, scripts e melhorias de software em equipamento que já existia. Código aberto e documentado.">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="canonical" href="https://andrecarmo.pt/oficina.html">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="André Carmo">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="O que construo quando ninguém me pede | André Carmo">
+    <meta property="og:description" content="Mini-projetos de André Carmo: apps pequenas, scripts e melhorias de software em equipamento que já existia. Código aberto e documentado.">
+    <meta property="og:url" content="https://andrecarmo.pt/oficina.html">
+    <meta property="og:site_name" content="André Carmo">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="O que construo quando ninguém me pede | André Carmo">
+    <meta name="twitter:description" content="Mini-projetos de André Carmo: apps pequenas, scripts e melhorias de software em equipamento que já existia. Código aberto e documentado.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+:root{--primary-blue:#0066cc;--dark-blue:#001a33;--electric-blue:#00d4ff;--deep-space:#000814;
+--text-light:#e6f7ff;--text-gray:#b3d9ff;--glass-bg:rgba(0,102,204,.1);--glass-border:rgba(0,212,255,.2)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--deep-space);color:var(--text-light);line-height:1.6}
+a{color:var(--electric-blue)}
+nav{position:sticky;top:0;background:rgba(0,8,20,.96);border-bottom:1px solid var(--glass-border);padding:1rem 0;z-index:10}
+.nav-container{max-width:1200px;margin:0 auto;padding:0 2rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.logo{font-size:1.4rem;font-weight:800;color:var(--electric-blue);text-decoration:none}
+.nav-links{display:flex;gap:1.5rem;list-style:none;flex-wrap:wrap}
+.nav-links a{color:var(--text-gray);text-decoration:none;font-weight:500}
+.nav-links a[aria-current]{color:var(--electric-blue)}
+.container{max-width:1200px;margin:0 auto;padding:0 2rem}
+header.topo{padding:4rem 0 2rem;text-align:center}
+.section-tag{font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--electric-blue)}
+h1{font-size:clamp(2rem,5vw,3rem);margin:.5rem 0 1rem}
+.intro{max-width:780px;margin:0 auto;color:var(--text-gray);font-size:1.05rem}
+.numeros{display:flex;gap:2.5rem;justify-content:center;flex-wrap:wrap;margin:2rem 0 0}
+.numeros div{text-align:center}
+.numeros b{display:block;font-size:1.8rem;color:var(--electric-blue)}
+.numeros span{font-size:.85rem;color:var(--text-gray)}
+.filtros{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin:2.5rem 0 1rem}
+.filtros a{font-size:.8rem;font-weight:600;padding:.4rem 1rem;border-radius:50px;border:1px solid var(--glass-border);color:var(--text-gray);text-decoration:none}
+.filtros a:hover{border-color:var(--electric-blue);color:var(--electric-blue)}
+section.grupo{padding:2.5rem 0}
+section.grupo h2{font-size:1.5rem;margin-bottom:.4rem}
+section.grupo > .container > p{color:var(--text-gray);margin-bottom:1.75rem;max-width:820px}
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:1.5rem}
+.project-card{--project-accent:var(--electric-blue);display:flex;flex-direction:column;background:var(--glass-bg);
+border:1px solid var(--glass-border);border-top:3px solid var(--project-accent);border-radius:20px;padding:1.75rem;
+text-decoration:none;color:inherit;transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease}
+.project-card:hover{transform:translateY(-6px);border-color:var(--project-accent);box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.project-card:focus-visible{outline:2px solid var(--project-accent);outline-offset:3px}
+.project-card h3{font-size:1.2rem;margin-bottom:.6rem;color:var(--text-light)}
+.project-card > p{color:var(--text-gray);font-size:.97rem;margin-bottom:1.25rem}
+.project-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.25rem}
+.project-tag{font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.3rem .8rem;
+border-radius:50px;border:1px solid var(--project-accent);color:var(--project-accent)}
+.project-tag.state{background:var(--project-accent);color:var(--deep-space)}
+.project-meta{font-size:.8rem;color:var(--text-gray);opacity:.8;margin-bottom:1rem}
+.project-go{margin-top:auto;color:var(--project-accent);font-weight:600;font-size:.92rem}
+footer{border-top:1px solid var(--glass-border);padding:2rem;text-align:center;color:var(--text-gray);font-size:.9rem;margin-top:3rem}
+.aviso{max-width:820px;margin:0 auto 1rem;padding:.8rem 1rem;border:1px dashed var(--glass-border);border-radius:12px;
+color:var(--text-gray);font-size:.85rem;text-align:center}
+@media (prefers-reduced-motion:reduce){.project-card{transition:none}.project-card:hover{transform:none}}
+footer p + p{margin-top:.6rem}
+</style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <a class="logo" href="index.html">André Carmo</a>
+            <ul class="nav-links">
+                <li><a href="index.html#sobre">Sobre</a></li>
+                <li><a href="index.html#projetos">Projetos</a></li>
+                <li><a href="oficina.html" aria-current="page">Oficina</a></li>
+                <li><a href="index.html#contacto">Contacto</a></li>
+            </ul>
+        </div>
+    </nav>
+    <header class="topo">
+        <div class="container">
+            <span class="section-tag">Oficina</span>
+            <h1>O que construo quando ninguém me pede</h1>
+            <p class="intro">Apps pequenas, scripts e melhorias de software em equipamento que já tinha em casa: um projetor, uma TV, um portátil de 2014, um router, um telemóvel a fazer de modem. Cada projeto nasceu de um problema concreto, tem o código no GitHub e um README que conta o que funcionou e o que não funcionou.</p>
+            <div class="numeros">
+                <div><b>22</b><span>projetos documentados</span></div>
+                <div><b>6</b><span>áreas</span></div>
+                <div><b>7</b><span>aparelhos de casa</span></div>
+            </div>
+            <div class="filtros"><a href="#rede">Rede e telemóvel</a><a href="#ecras">Ecrãs e media</a><a href="#servidor">Servidor de casa e dados</a><a href="#antigos">Aparelhos antigos, vida nova</a><a href="#ia">Ferramentas de IA</a><a href="#pessoais">Projetos pessoais</a></div>
+            
+        </div>
+    </header>
+    <main>
+    <section class="grupo" id="rede">
+        <div class="container">
+            <h2>Rede e telemóvel</h2>
+            <p>Uma casa sem fibra, com o telemóvel a fazer de modem. O que foi preciso construir para isso funcionar todos os dias.</p>
+            <div class="projects-grid">
+                <a class="project-card" style="--project-accent:#00d4ff" href="https://github.com/stonedgelight/gestor-wifi" target="_blank" rel="noopener noreferrer">
+                    <h3>Gestor Wi-Fi</h3>
+                    <p>Serviço de Windows que liga sozinho à melhor rede Wi-Fi por prioridade e passa portais cativos sem intervenção.</p>
+                    <div class="project-tags">
+                        <span class="project-tag">App Windows</span>
+                        <span class="project-tag state">Em uso</span>
+                    </div>
+                    <div class="project-meta">C#, .NET Framework, wlanapi</div>
+                    <span class="project-go">Ver no GitHub &rarr;</span>
+                </a>
+                <a class="project-card" style="--project-accent:#00d4ff" href="https://github.com/stonedgelight/Sync_Stonedge" target="_blank" rel="noopener noreferrer">
+                    <h3>Sync_Stonedge</h3>
+                    <p>As notificações do telemóvel Android no PC, pela rede local, cifradas e sem nuvem. Windows e Linux.</p>
+                    <div class="project-tags">
+                        <span class="project-tag">App Android e PC</span>
+                        <span class="project-tag state">Em uso</span>
+                    </div>
+                    <div class="project-meta">Python, Android</div>
+                    <span class="project-go">Ver no GitHub &rarr;</span>
+                </a>
+                <a class="project-card" style="--project-accent:#00d4ff" href="https://github.com/stonedgelight/stonedgelink" target="_blank" rel="noopener noreferrer">
+                    <h3>StonedgeLink</h3>
+                    <p>Medidor de dados móveis e de hotspot para Android que lê os contadores do próprio sistema. Sem root.</p>
+                    <div class="project-tags">
+                        <span class="project-tag">App Android</span>
+                        <span class="project-tag state">Protótipo</span>
+                    </div>
+                    <div class="project-meta">Java, sem Gradle</div>
+                    <span class="project-go">Ver no GitHub &rarr;</span>
+                </a>
+                <a class="project-card" style="--project-accent:#00d4ff" href="https://github.com/stonedgelight/android-hotspot-toolkit" target="_blank" rel="noopener noreferrer">
+                    <h3>Telemóvel como modem da casa</h3>
+                    <p>Viver só de hotspot 5G: registo de tráfego, ADB sem cabo, diagnóstico da porta USB-C e o que se aprendeu pelo caminho.</p>
+                    <div class="project-tags">
+                        <span class="project-tag">Scripts e guias</span>
+                        <span class="project-tag state">Em uso</span>
+                    </div>
+                    <div class="project-meta">PowerShell, ADB, Termux · Redmi Note 11 Pro 5G</div>
+                    <span class="project-go">Ver no GitHub &rarr;</span>
+                </a>
+                <a class="project-card" style="--project-accent:#00d4ff" href="https://github.com/stonedgelight/rede-casa-hotspot" target="_blank" rel="noopener noreferrer">
+                    <h3>Rede de casa a partir de um hotspot</h3>
+                    <p>Routers baratos reaproveitados (TP-Link em WDS, Xiaomi 4A com OpenWrt) para servir a casa a partir do hotspot de um telemóvel.</p>
+                    <div class="project-tags">
+                        <span class="project-tag">Guia de hardware</span>
+                        <span class="project-tag state">Parcial</span>
+                    </div>
+                    <div class="project-meta">OpenWrt · Xiaomi Mi Router 4A e TP-Link WR841N</div>
+                    <span class="project-go">Ver no GitHub &rarr;</span>
+                </a>
+                <a class="project-card" style="--project-accent:#00d4ff" href="https://github.com/stonedgelight/netwidget" target="_blank" rel="noopener noreferrer">
+                    <h3>netwidget</h3>
+                    <p>Widget flutuante de débito para Ubuntu e diagnóstico de um PC ligado ao hotspot de um telemóvel Android.</p>
+                    <div class="project-tags">
+                        <span class="project-tag">Ferramenta Linux</span>
+                        <span class="project-tag state">Publicado</span>
+                    </div>
+                    <div class="project-meta">Python, GTK, adb</div>
+                    <span class="project-go">Ver no GitHub &rarr;</span>
+                </a>
+            </div>
+        </div>
+    </section>
+    <section class="grupo" id="ecras">
+        <div class="container">
+            <h2>Ecrãs e media</h2>
+            <p>Projetor, TV e ficheiros de vídeo e áudio: afinar o que o fabricante deixou a meio e automatizar o que se fazia à mão.</p>
+            <div class="projects-grid">
+                <a class="project-card" style="--project-accent:#a78bfa" href="https://github.com/stonedgelight/rockchip-projector-tweaks" target="_blank" rel="noopener noreferrer">
+                    <h3>Cor a sério num projetor Android barato</h3>
+                    <p>Gamma, brilho e saturação ao nível do sistema num projetor Rockchip, afinados com o comando por cima do filme.</p>
+                    <div class="project-tags">
+                        <span class="project-tag">Hardware e app Android</span>
+                        <span class="project-tag state">Em uso</span>
+                    </div>
+                    <div class="project-meta">C, Java, DRM/KMS · Projetor Android RK3326</div>
+                    <span class="project-go">Ver no GitHub &rarr;</span>
+                </a>
+                <a class="project-card" style="--project-accent:#a78bfa" href="https://github.com/stonedgelight/ytaudio" target="_blank" rel="noopener noreferrer">
+                    <h3>ytaudio</h3>
+                    <p>Do YouTube ou do disco para áudio, vídeo ou texto: yt-dlp, ffmpeg e Whisper numa janela simples. Windows e Linux.</p>
+                    <div class="project-tags">
+                        <span class="project-tag">Ferramenta Python</span>
+                        <span class="project-tag state">Em uso</span>
+                    </div>
+                    <div class="project-meta">Python, yt-dlp, Whisper</div>
+                    <span class="project-go">Ver no GitHub &rarr;</span>
+                </a>
+                <a class="project-card" style="--project-accent:#a78bfa" href="https://github.com/stonedgelight/legendas-pt" target="_blank" rel="noopener noreferrer">
+                    <h3>LegendasPT</h3>
+                    <p>Legendas em português de Portugal para uma pasta inteira: procura, confirma o idioma pelo texto e acerta os tempos.</p>
+                    <div class="project-tags">
+                        <span class="project-tag">Ferramenta Python</span>
+                        <span class="project-tag state">Em uso</span>
+                    </div>
+                    <div class="project-meta">Python, numpy, ffmpeg</div>
+                    <span class="project-go">Ver no GitHub &rarr;</span>
+                </a>
+                <a class="project-card" style="--project-accent:#a78bfa" href="https://github.com/stonedgelight/smarttube-sync" target="_blank" rel="noopener noreferrer">
+                    <h3>O mesmo vídeo em todos os ecrãs da casa</h3>
+                    <p>Sincroniza o mesmo vídeo em TV, projetor, telemóvel e Chromecast por ADB: mede relógios e agenda o play em cada aparelho.</p>
+                    <div class="project-tags">
+                        <span class="project-tag">Scripts</span>
+                        <span class="project-tag state">Protótipo</span>
+                    </div>
+                    <div class="project-meta">PowerShell, ADB</div>
+                    <span class="project-go">Ver no GitHub &rarr;</span>
+                </a>
+                <a class="project-card" style="--project-accent:#a78bfa" href="https://github.com/stonedgelight/leitor-infantil" target="_blank" rel="noopener noreferrer">
+                    <h3>Um leitor de vídeo para uma criança pequena</h3>
+                    <p>App Android offline: a criança escolhe o desenho pela imagem e manda-o para o projetor. Sem anúncios e sem Internet.</p>
+                    <div class="project-tags">
+                        <span class="project-tag">App Android</span>
+                        <span class="project-tag state">Em uso</span>
+                    </div>
+                    <div class="project-meta">Java, libVLC</div>
+                    <span class="project-go">Ver no GitHub &rarr;</span>
+                </a>
+                <a class="project-card" style="--project-accent:#a78bfa" href="https://github.com/stonedgelight/oficina" target="_blank" rel="noopener noreferrer">
+                    <h3>A TV que ligava sozinha</h3>
+                    <p>Diagnóstico por ADB de uma Mi TV: Wake on WLAN, protetor de ecrã órfão e arranque lento de vídeo. Tudo reversível.</p>
+                    <div class="project-tags">
+                        <span class="project-tag">Guia e scripts</span>
+                        <span class="project-tag state">Concluído</span>
+                    </div>
+                    <div class="project-meta">PowerShell, ADB · Xiaomi Mi TV</div>
+                    <span class="project-go">Ver no GitHub &rarr;</span>
+                </a>
+            </div>
+        </div>
+    </section>
+    <section class="grupo" id="servidor">
+        <div class="container">
+            <h2>Servidor de casa e dados</h2>
+            <p>Fotos de família fora da nuvem, num portátil antigo, e as ferramentas que apareceram quando os discos começaram a falhar.</p>
+            <div class="projects-grid">
+                <a class="project-card" style="--project-accent:#34d399" href="https://github.com/stonedgelight/pxe-autoinstall-windows" target="_blank" rel="noopener noreferrer">
+                    <h3>Servidor caseiro instalado só com um cabo de rede</h3>
+                    <p>Um servidor PXE em Python, a correr no Windows, instalou o Ubuntu num Lenovo de 2014 depois de um cartão e dois discos USB terem falhado.</p>
+                    <div class="project-tags">
+                        <span class="project-tag">Ferramenta Python</span>
+                        <span class="project-tag state">Em uso</span>
+                    </div>
+                    <div class="project-meta">Python, DHCP, TFTP, autoinstall · Lenovo B50-30</div>
+                    <span class="project-go">Ver no GitHub &rarr;</span>
+                </a>
+                <a class="project-card" style="--project-accent:#34d399" href="https://github.com/stonedgelight/immich-caseiro" target="_blank" rel="noopener noreferrer">
+                    <h3>Fotos de família fora da nuvem</h3>
+                    <p>Immich num portátil de 2014, com a IA a correr numa máquina virtual noutro PC e o reconhecimento facial medido contra o Google.</p>
+                    <div class="project-tags">
+                        <span class="project-tag">Servidor caseiro</span>
+                        <span class="project-tag state">Em uso</span>
+                    </div>
+                    <div class="project-meta">Immich, Docker, Hyper-V, Python</div>
+                    <span class="project-go">Ver no GitHub &rarr;</span>
+                </a>
+                <a class="project-card" style="--project-accent:#34d399" href="https://github.com/stonedgelight/recuperacao-discos-windows" target="_blank" rel="noopener noreferrer">
+                    <h3>Ler discos Linux no Windows, sem instalar nada</h3>
+                    <p>Leitor de ext4 e VHDX em Python puro, só de leitura, usado para salvar uma base de dados de um disco que o Windows não lia.</p>
+                    <div class="project-tags">
+                        <span class="project-tag">Ferramenta Python</span>
+                        <span class="project-tag state">Protótipo</span>
+                    </div>
+                    <div class="project-meta">Python</div>
+                    <span class="project-go">Ver no GitHub &rarr;</span>
+                </a>
+            </div>
+        </div>
+    </section>
+    <section class="grupo" id="antigos">
+        <div class="container">
+            <h2>Aparelhos antigos, vida nova</h2>
+            <p>Equipamento que já estava na gaveta e voltou a servir, com as notas de como se fez.</p>
+            <div class="projects-grid">
+                <a class="project-card" style="--project-accent:#e8a33d" href="https://github.com/stonedgelight/magalhaes-revival" target="_blank" rel="noopener noreferrer">
+                    <h3>Magalhães, 18 anos depois</h3>
+                    <p>Um portátil escolar de 2008, sem disco, a arrancar por pen: media hub em Linux e um teste de videochamadas em Android.</p>
+                    <div class="project-tags">
+                        <span class="project-tag">Hardware</span>
+                        <span class="project-tag state">Protótipo</span>
+                    </div>
+                    <div class="project-meta">antiX, Android-x86, PowerShell · Portátil Magalhães</div>
+                    <span class="project-go">Ver no GitHub &rarr;</span>
+                </a>
+                <a class="project-card" style="--project-accent:#e8a33d" href="https://github.com/stonedgelight/tablet-t560-lineageos" target="_blank" rel="noopener noreferrer">
+                    <h3>Mudar a ROM de um tablet sem perder as apps</h3>
+                    <p>Backup e restauro de apps com dados por ADB, cópias verificadas num Wi-Fi que cai, e o regresso quando a ROM nova falhou.</p>
+                    <div class="project-tags">
+                        <span class="project-tag">Scripts</span>
+                        <span class="project-tag state">Arquivado</span>
+                    </div>
+                    <div class="project-meta">PowerShell, ADB, TWRP · Samsung Galaxy Tab E</div>
+                    <span class="project-go">Ver no GitHub &rarr;</span>
+                </a>
+                <a class="project-card" style="--project-accent:#e8a33d" href="https://github.com/stonedgelight/oficina" target="_blank" rel="noopener noreferrer">
+                    <h3>Bluetooth em dual-boot</h3>
+                    <p>Porque é que os auscultadores deixam de ligar quando se troca de sistema, e como levar a chave do Ubuntu para o Windows.</p>
+                    <div class="project-tags">
+                        <span class="project-tag">Guia</span>
+                        <span class="project-tag state">Arquivado</span>
+                    </div>
+                    <div class="project-meta">BlueZ, registo do Windows</div>
+                    <span class="project-go">Ver no GitHub &rarr;</span>
+                </a>
+            </div>
+        </div>
+    </section>
+    <section class="grupo" id="ia">
+        <div class="container">
+            <h2>Ferramentas de IA</h2>
+            <p>Utilitários à volta dos assistentes de IA com que trabalho todos os dias.</p>
+            <div class="projects-grid">
+                <a class="project-card" style="--project-accent:#f472b6" href="https://github.com/stonedgelight/claude-code-ferramentas" target="_blank" rel="noopener noreferrer">
+                    <h3>Levar as conversas do Claude Code de um sistema para outro</h3>
+                    <p>Exportador que converte caminhos de Linux para Windows e leva as conversas para o Claude Desktop, mais scripts de cópia de segurança.</p>
+                    <div class="project-tags">
+                        <span class="project-tag">Ferramenta Python</span>
+                        <span class="project-tag state">Protótipo</span>
+                    </div>
+                    <div class="project-meta">Python, PowerShell</div>
+                    <span class="project-go">Ver no GitHub &rarr;</span>
+                </a>
+                <a class="project-card" style="--project-accent:#f472b6" href="https://github.com/stonedgelight/oficina" target="_blank" rel="noopener noreferrer">
+                    <h3>Pesquisa de mercado no YouTube com LLM</h3>
+                    <p>Pesquisa vídeos sobre um tema, lê as transcrições e devolve um Excel com um resumo estruturado de cada um.</p>
+                    <div class="project-tags">
+                        <span class="project-tag">Script Python</span>
+                        <span class="project-tag state">Protótipo</span>
+                    </div>
+                    <div class="project-meta">Python, YouTube Data API, OpenRouter</div>
+                    <span class="project-go">Ver no GitHub &rarr;</span>
+                </a>
+            </div>
+        </div>
+    </section>
+    <section class="grupo" id="pessoais">
+        <div class="container">
+            <h2>Projetos pessoais</h2>
+            <p>Feitos para uso próprio e da família, abertos a quem lhes encontrar utilidade.</p>
+            <div class="projects-grid">
+                <a class="project-card" style="--project-accent:#fb923c" href="https://andrecarmo.pt/1pc/" target="_blank" rel="noopener noreferrer">
+                    <h3>~1%</h3>
+                    <p>Hábitos a partir da identidade, em português. Cada registo é um voto na pessoa que se quer ser. Web instalável e Android.</p>
+                    <div class="project-tags">
+                        <span class="project-tag">Web app e Android</span>
+                        <span class="project-tag state">Em uso</span>
+                    </div>
+                    <div class="project-meta">JavaScript, PWA, Google Apps Script</div>
+                    <span class="project-go">Abrir a app &rarr;</span>
+                </a>
+                <a class="project-card" style="--project-accent:#fb923c" href="https://github.com/stonedgelight/Pipo" target="_blank" rel="noopener noreferrer">
+                    <h3>Pipo fala</h3>
+                    <p>Jogo de fala em português europeu para crianças pequenas: o Pipo diz devagar, a criança repete, o adulto regista.</p>
+                    <div class="project-tags">
+                        <span class="project-tag">Web app</span>
+                        <span class="project-tag state">Protótipo</span>
+                    </div>
+                    <div class="project-meta">HTML, Web Speech API</div>
+                    <span class="project-go">Ver no GitHub &rarr;</span>
+                </a>
+            </div>
+        </div>
+    </section>
+    </main>
+    <footer>
+        <p>Código em <a href="https://github.com/stonedgelight">GitHub</a></p>
+        <p>&copy; 2026 André Carmo | NIF: 217 056 903 | <a href="politica-privacidade.html">Política de Privacidade</a></p>
+    </footer>
+    <script src="cookie-consent.js"></script>
+</body>
+</html>

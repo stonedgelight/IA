@@ -117,9 +117,36 @@
             z-index: 100;
         }
         @media (max-width: 560px) { .lang-switch-label { display: none; } }
+
+        /* ===== Faixa do hub ===== */
+        :root { --strip-h: 34px; }
+        body { padding-top: calc(2rem + var(--strip-h)); }
+        .brandstrip {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1100;
+            height: var(--strip-h);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.35rem;
+            background: #000d1f;
+            border-bottom: 1px solid rgba(0, 212, 255, 0.18);
+            font-size: 0.75rem;
+            color: var(--text-gray);
+        }
+        .brandstrip a { color: var(--electric-blue); text-decoration: none; font-weight: 600; }
+        .brandstrip a:hover { text-decoration: underline; }
+        .brandstrip a:focus-visible { outline: 2px solid var(--electric-blue); outline-offset: 2px; }
+        .lang-switch { top: calc(1.25rem + var(--strip-h)); }
+        @media (max-width: 560px) { :root { --strip-h: 30px; } }
     </style>
 </head>
 <body>
+    <div class="brandstrip">A project by <a href="index.html">André Carmo</a></div>
+
     <div class="lang-switch">
         <span class="lang-switch-label">Select language</span>
         <a href="../obrigado.html" class="lang-flag" hreflang="pt-PT" title="Ver esta página em português" aria-label="Ver esta página em português">
@@ -131,7 +158,7 @@
         <div class="success-icon"><i class="fas fa-check"></i></div>
         <h1>Thank You for Getting in Touch!</h1>
         <p>I have received your message and will reply shortly, usually within <strong>24 hours</strong>.</p>
-        <a href="index.html" class="btn"><i class="fas fa-arrow-left"></i> Back to the Site</a>
+        <a href="consultoria.html" class="btn"><i class="fas fa-arrow-left"></i> Back to the Site</a>
         <div class="contact-info">
             <p>If you need something urgent:</p>
             <p><strong>+351 912 405 722</strong></p>

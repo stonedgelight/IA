@@ -192,14 +192,42 @@
             .logo { font-size: 1.15rem; }
             .back-link { font-size: 0.85rem; }
         }
+
+        /* ===== Faixa do hub ===== */
+        :root { --strip-h: 34px; }
+        body { padding-top: var(--strip-h); }
+        .brandstrip {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1100;
+            height: var(--strip-h);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.35rem;
+            background: #000d1f;
+            border-bottom: 1px solid rgba(0, 212, 255, 0.18);
+            font-size: 0.75rem;
+            color: var(--text-gray);
+        }
+        .brandstrip a { color: var(--electric-blue); text-decoration: none; font-weight: 600; }
+        .brandstrip a:hover { text-decoration: underline; }
+        .brandstrip a:focus-visible { outline: 2px solid var(--electric-blue); outline-offset: 2px; }
+        nav { top: var(--strip-h); }
+        .hero { min-height: calc(100vh - var(--strip-h)); }
+        @media (max-width: 560px) { :root { --strip-h: 30px; } }
     </style>
 </head>
 <body>
+    <div class="brandstrip">Um projeto de <a href="index.html">André Carmo</a></div>
+
     <nav>
-        <a href="index.html" class="logo">
+        <a href="consultoria.html" class="logo">
             <i class="fas fa-robot"></i> André Carmo
         </a>
-        <a href="index.html" class="back-link">
+        <a href="consultoria.html" class="back-link">
             <i class="fas fa-arrow-left"></i> Voltar ao site
         </a>
         <div class="lang-switch">
@@ -482,7 +510,7 @@
     <footer>
         <p>&copy; 2026 André Carmo. Todos os direitos reservados. | NIF: 217 056 903</p>
         <p style="margin-top:0.5rem;">
-            <a href="index.html">Voltar ao site principal</a>
+            <a href="consultoria.html">Voltar ao site principal</a>
         </p>
     </footer>
 

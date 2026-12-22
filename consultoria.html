@@ -1,0 +1,1808 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consultoria de Automação e IA para PME | André Carmo</title>
+    <meta name="description" content="Agentes de IA e automação em produção para PME e profissões liberais: atendimento e marcações por WhatsApp, qualificação de leads, assistentes sobre documentos e integração com CRM e ERP. Primeira versão em 48 horas.">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #0066cc;
+            --dark-blue: #001a33;
+            --electric-blue: #00d4ff;
+            --neon-blue: #0080ff;
+            --deep-space: #000814;
+            --text-light: #e6f7ff;
+            --text-gray: #b3d9ff;
+            --glass-bg: rgba(0, 102, 204, 0.1);
+            --glass-border: rgba(0, 212, 255, 0.2);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--deep-space);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: var(--dark-blue); }
+        ::-webkit-scrollbar-thumb { background: var(--primary-blue); border-radius: 5px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--electric-blue); }
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(0, 8, 20, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--glass-border);
+            z-index: 1000;
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+        nav.scrolled {
+            background: rgba(0, 8, 20, 0.98);
+            box-shadow: 0 5px 30px rgba(0, 102, 204, 0.3);
+        }
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--electric-blue), var(--primary-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        .nav-links a {
+            color: var(--text-gray);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        .nav-links a:hover { color: var(--electric-blue); }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--electric-blue);
+            transition: width 0.3s ease;
+        }
+        .nav-links a:hover::after { width: 100%; }
+        .nav-dropdown { position: relative; }
+        .nav-dropdown-toggle {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            cursor: pointer;
+            background: none;
+            border: none;
+            font: inherit;
+        }
+        .nav-dropdown-toggle i {
+            font-size: 0.65rem;
+            transition: transform 0.3s ease;
+        }
+        .nav-dropdown:hover .nav-dropdown-toggle i,
+        .nav-dropdown:focus-within .nav-dropdown-toggle i { transform: rotate(180deg); }
+        .nav-dropdown-menu {
+            list-style: none;
+            position: absolute;
+            top: calc(100% + 1rem);
+            left: 50%;
+            transform: translateX(-50%) translateY(-8px);
+            background: rgba(0, 8, 20, 0.98);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 0.6rem;
+            min-width: 200px;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+            z-index: 10;
+        }
+        .nav-dropdown:hover .nav-dropdown-menu,
+        .nav-dropdown:focus-within .nav-dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+        .nav-dropdown-menu a {
+            display: block;
+            padding: 0.6rem 0.9rem;
+            border-radius: 8px;
+            white-space: nowrap;
+            color: var(--text-gray);
+        }
+        .nav-dropdown-menu a:hover { background: rgba(0, 212, 255, 0.08); color: var(--electric-blue); }
+        .nav-dropdown-menu a::after { display: none; }
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--electric-blue);
+        }
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: linear-gradient(135deg, var(--deep-space) 0%, var(--dark-blue) 50%, var(--deep-space) 100%);
+            overflow: hidden;
+            padding: 6rem 2rem 4rem;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('images/hero-tech.jpg');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.3;
+            animation: pulse 8s ease-in-out infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 0.2; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(1.05); }
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            text-align: center;
+        }
+        .hero-badge {
+            display: inline-block;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            color: var(--electric-blue);
+            margin-bottom: 2rem;
+            backdrop-filter: blur(10px);
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #ffffff 0%, var(--electric-blue) 50%, var(--primary-blue) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero-subtitle {
+            font-size: 1.3rem;
+            color: var(--text-gray);
+            margin-bottom: 1rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .hero-tagline {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--electric-blue);
+            margin-bottom: 2.5rem;
+            letter-spacing: 0.02em;
+        }
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .btn {
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1rem;
+            cursor: pointer;
+            border: none;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-blue), var(--neon-blue));
+            color: white;
+            box-shadow: 0 10px 30px rgba(0, 102, 204, 0.4);
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0, 128, 255, 0.6);
+        }
+        .btn-secondary {
+            background: transparent;
+            color: var(--electric-blue);
+            border: 2px solid var(--electric-blue);
+        }
+        .btn-secondary:hover {
+            background: var(--electric-blue);
+            color: var(--deep-space);
+        }
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 4rem;
+            flex-wrap: wrap;
+        }
+        .stat { text-align: center; }
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--electric-blue);
+            display: block;
+        }
+        .stat-label {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+        }
+        section {
+            padding: 6rem 2rem;
+            position: relative;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        .section-tag {
+            color: var(--electric-blue);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+        .section-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #ffffff, var(--electric-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .section-subtitle {
+            color: var(--text-gray);
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+        }
+        .about {
+            background: linear-gradient(180deg, var(--deep-space) 0%, var(--dark-blue) 100%);
+        }
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: stretch;
+        }
+        .about-image { position: relative; }
+        .about-image img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 102, 204, 0.3);
+            border: 2px solid var(--glass-border);
+        }
+        .about-content h3 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--electric-blue);
+        }
+        .about-content p {
+            color: var(--text-gray);
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+        .experience-list {
+            list-style: none;
+            margin-top: 2rem;
+        }
+        .experience-list li {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            color: var(--text-light);
+        }
+        .experience-list i {
+            color: var(--electric-blue);
+            font-size: 1.2rem;
+        }
+        .services-preview {
+            background: var(--deep-space);
+            position: relative;
+        }
+        .services-preview::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('https://kimi-web-img.moonshot.cn/img/thumbs.dreamstime.com/0c28dc25fb2289c7ba659de341ddb878960b758d.jpg ');
+            background-size: cover;
+            opacity: 0.1;
+            background-attachment: fixed;
+        }
+        #sectores {
+            background: var(--dark-blue);
+        }
+        .services-links-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+        .service-link-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2.5rem;
+            transition: all 0.4s ease;
+            backdrop-filter: blur(10px);
+            text-align: center;
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .service-link-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 102, 204, 0.3);
+            border-color: var(--electric-blue);
+        }
+        .service-link-icon {
+            font-size: 3rem;
+            color: var(--electric-blue);
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+        .service-link-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-light);
+        }
+        .service-link-card p {
+            color: var(--text-gray);
+            margin-bottom: 1.5rem;
+        }
+        .service-link-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--electric-blue);
+            font-weight: 600;
+            transition: gap 0.3s ease;
+            margin-top: auto;
+        }
+        .service-link-card:hover .service-link-btn {
+            gap: 1rem;
+        }
+        .portfolio {
+            background: linear-gradient(180deg, var(--dark-blue) 0%, var(--deep-space) 100%);
+        }
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+        .portfolio-item {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            min-height: 880px;
+        }
+        .portfolio-item:hover {
+            transform: scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 102, 204, 0.4);
+        }
+        .portfolio-image {
+            height: 250px;
+            flex-shrink: 0;
+            background: linear-gradient(135deg, var(--primary-blue), var(--dark-blue));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: var(--electric-blue);
+            position: relative;
+            overflow: hidden;
+        }
+        .portfolio-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to top, var(--deep-space), transparent);
+        }
+        .portfolio-content { padding: 2rem; display: flex; flex-direction: column; flex: 1; }
+        .portfolio-tag {
+            display: inline-block;
+            align-self: flex-start;
+            background: var(--glass-bg);
+            color: var(--electric-blue);
+            padding: 0.3rem 1rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            margin-bottom: 1rem;
+            border: 1px solid var(--glass-border);
+        }
+        .portfolio-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-light);
+        }
+        .portfolio-content p {
+            color: var(--text-gray);
+            margin-bottom: 1.5rem;
+        }
+        .portfolio-stats {
+            display: flex;
+            justify-content: space-between;
+            gap: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--glass-border);
+            margin-top: auto;
+        }
+        .portfolio-stat { text-align: center; }
+        .portfolio-stat-tag {
+            display: block;
+            font-size: 0.65rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-gray);
+            margin-bottom: 0.2rem;
+        }
+        .portfolio-stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--electric-blue);
+            display: block;
+        }
+        .portfolio-stat-label {
+            font-size: 0.8rem;
+            color: var(--text-gray);
+        }
+        .portfolio-note {
+            display: inline-block;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 50px;
+            padding: 0.5rem 1.5rem;
+            margin-top: 1.5rem;
+            color: var(--electric-blue);
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        .portfolio-item-note {
+            font-size: 0.75rem;
+            color: var(--text-gray);
+            font-style: italic;
+            margin-top: 0.75rem;
+        }
+        .process { background: var(--dark-blue); }
+        .process-steps {
+            display: flex;
+            justify-content: space-between;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+        .process-step {
+            flex: 1;
+            min-width: 200px;
+            text-align: center;
+            position: relative;
+        }
+        .process-step:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            top: 40px;
+            right: -50%;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary-blue), transparent);
+        }
+        .step-number {
+            width: 80px;
+            height: 80px;
+            background: var(--glass-bg);
+            border: 2px solid var(--electric-blue);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--electric-blue);
+            margin: 0 auto 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+        .process-step h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-light);
+        }
+        .process-step p {
+            color: var(--text-gray);
+            font-size: 0.95rem;
+        }
+        .pricing {
+            background: var(--dark-blue);
+        }
+        #equipas {
+            background: var(--deep-space);
+        }
+        .contact {
+            background: var(--deep-space);
+            position: relative;
+        }
+        .contact::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('https://kimi-web-img.moonshot.cn/img/gd-hbimg.huaban.com/ef89a69a06971ff7fdd81179be1b3c8bddcf73d7 ');
+            background-size: cover;
+            opacity: 0.1;
+        }
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            position: relative;
+            z-index: 1;
+        }
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+        }
+        .contact-info h3 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--electric-blue);
+        }
+        .contact-info > p {
+            color: var(--text-gray);
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+        .contact-methods {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        .contact-method {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.5rem;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            transition: all 0.3s ease;
+        }
+        .contact-method:hover {
+            border-color: var(--electric-blue);
+            transform: translateX(10px);
+        }
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--primary-blue);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.3rem;
+        }
+        .contact-details h4 {
+            color: var(--text-light);
+            margin-bottom: 0.3rem;
+        }
+        .contact-details p {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+        }
+        .contact-form {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 3rem;
+            backdrop-filter: blur(10px);
+        }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(0, 26, 51, 0.5);
+            border: 1px solid var(--glass-border);
+            border-radius: 10px;
+            color: var(--text-light);
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--electric-blue);
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.2);
+        }
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        footer {
+            background: var(--dark-blue);
+            border-top: 1px solid var(--glass-border);
+            padding: 3rem 2rem 2rem;
+        }
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+        .footer-brand p {
+            color: var(--text-gray);
+            margin-top: 1rem;
+            line-height: 1.8;
+        }
+        .footer-links h4 {
+            color: var(--electric-blue);
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+        .footer-links ul { list-style: none; }
+        .footer-links li { margin-bottom: 0.8rem; }
+        .footer-links a {
+            color: var(--text-gray);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        .footer-links a:hover { color: var(--electric-blue); }
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid var(--glass-border);
+            color: var(--text-gray);
+            font-size: 0.9rem;
+        }
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--electric-blue);
+            transition: all 0.3s ease;
+        }
+        .social-links a:hover {
+            background: var(--electric-blue);
+            color: var(--deep-space);
+            transform: translateY(-3px);
+        }
+        @media (max-width: 968px) {
+            .nav-links { display: none; }
+            .mobile-menu { display: block; }
+            .about-grid, .contact-grid { grid-template-columns: 1fr; }
+            .process-step:not(:last-child)::after { display: none; }
+            .process-steps { flex-direction: column; }
+            .footer-content { grid-template-columns: 1fr 1fr; }
+            .services-links-grid { grid-template-columns: repeat(2, 1fr); }
+            .nav-dropdown-menu {
+                position: static;
+                opacity: 1;
+                visibility: visible;
+                transform: none;
+                background: transparent;
+                border: none;
+                box-shadow: none;
+                padding: 0.25rem 0 0 1.25rem;
+                min-width: 0;
+            }
+            .nav-dropdown-toggle i { display: none; }
+        }
+        @media (max-width: 640px) {
+            .services-links-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 576px) {
+            .hero-stats {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .social-links { justify-content: center; }
+            .contact-form { padding: 2rem 1.5rem; }
+        }
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        #successMessage, #errorMessage { display: none; }
+            /* ===== Seletor de idioma / Language switcher ===== */
+        .lang-switch {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            margin-left: 3rem;
+            flex: 0 0 auto;
+        }
+        .lang-switch-label {
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--text-gray, #b3d9ff);
+            white-space: nowrap;
+            line-height: 1;
+        }
+        .lang-flag {
+            width: 30px;
+            height: 30px;
+            min-width: 30px;
+            border-radius: 50%;
+            overflow: hidden;
+            display: block;
+            border: 1px solid var(--glass-border, rgba(0, 212, 255, 0.35));
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .lang-flag:hover { transform: scale(1.12); box-shadow: 0 0 14px rgba(0, 212, 255, 0.55); }
+        .lang-flag .flag-on, .lang-flag .flag-off { display: block; width: 100%; height: 100%; }
+        .lang-flag .flag-off { display: none; }
+        .lang-flag:hover .flag-on { display: none; }
+        .lang-flag:hover .flag-off { display: block; }
+        .lang-flag svg { display: block; width: 100%; height: 100%; }
+        .nav-container .nav-links { margin-left: auto; }
+        @media (max-width: 1180px) { .lang-switch-label { display: none; } }
+        @media (max-width: 1080px) { .nav-container .nav-links { gap: 1.4rem; } }
+        @media (max-width: 968px) {
+            .lang-switch { margin-left: auto; }
+            .lang-switch-label { display: inline; }
+            .mobile-menu { margin-left: 1.25rem; }
+        }
+        @media (max-width: 560px) { .lang-switch-label { display: none; } }
+
+        /* ===== Faixa do hub ===== */
+        :root { --strip-h: 34px; }
+        body { padding-top: var(--strip-h); }
+        .brandstrip {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1100;
+            height: var(--strip-h);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.35rem;
+            background: #000d1f;
+            border-bottom: 1px solid rgba(0, 212, 255, 0.18);
+            font-size: 0.75rem;
+            color: var(--text-gray);
+        }
+        .brandstrip a { color: var(--electric-blue); text-decoration: none; font-weight: 600; }
+        .brandstrip a:hover { text-decoration: underline; }
+        .brandstrip a:focus-visible { outline: 2px solid var(--electric-blue); outline-offset: 2px; }
+        nav { top: var(--strip-h); }
+        .hero { min-height: calc(100vh - var(--strip-h)); }
+        @media (max-width: 560px) { :root { --strip-h: 30px; } }
+    </style>
+    <link rel="canonical" href="https://andrecarmo.pt/consultoria.html">
+    <link rel="alternate" hreflang="pt-PT" href="https://andrecarmo.pt/consultoria.html">
+    <link rel="alternate" hreflang="en" href="https://andrecarmo.pt/en/consultoria.html">
+    <link rel="alternate" hreflang="x-default" href="https://andrecarmo.pt/consultoria.html">
+
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+
+<meta name="author" content="André Carmo">
+<meta name="keywords" content="engenheiro de IA, agentes de IA, automação com inteligência artificial, LLM, RAG, n8n, chatbots WhatsApp, automação de processos, integração de sistemas, PME Portugal, Porto">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Consultoria de Automação e IA para PME | André Carmo">
+<meta property="og:description" content="Agentes de IA e automação em produção para PME e profissões liberais: atendimento e marcações por WhatsApp, qualificação de leads, assistentes sobre documentos e integração com CRM e ERP. Primeira versão em 48 horas.">
+<meta property="og:url" content="https://andrecarmo.pt/consultoria.html">
+<meta property="og:site_name" content="André Carmo">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Consultoria de Automação e IA para PME | André Carmo">
+<meta name="twitter:description" content="Agentes de IA e automação em produção para PME e profissões liberais: atendimento e marcações por WhatsApp, qualificação de leads, assistentes sobre documentos e integração com CRM e ERP. Primeira versão em 48 horas.">
+</head>
+<body>
+    <div class="brandstrip">Um projeto de <a href="index.html">André Carmo</a></div>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "serviceType": "Consultoria e Eficiência Operacional para PMEs",
+  "provider": {
+    "@type": "Person",
+    "name": "André Carmo"
+  },
+  "areaServed": {
+    "@type": "Country",
+    "name": "Portugal"
+  },
+  "offers": {
+    "@type": "Offer",
+    "priceCurrency": "EUR",
+    "availability": "https://schema.org/InStock"
+  },
+  "description": "Resolvo os problemas operacionais que travam PMEs portuguesas: atendimento perdido, agenda com buracos, processos manuais e dados em silos. Implementação em 24-48h."
+}
+</script>
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="consultoria.html" class="logo">
+                <i class="fas fa-lightbulb"></i>
+                André Carmo
+            </a>
+            <ul class="nav-links">
+                <li><a href="consultoria.html#inicio">Início</a></li>
+                <li><a href="consultoria.html#sobre">Sobre</a></li>
+                <li class="nav-dropdown">
+                    <a href="consultoria.html#servicos" class="nav-dropdown-toggle">Clientes <i class="fas fa-chevron-down"></i></a>
+                    <ul class="nav-dropdown-menu">
+                        <li><a href="consultoria.html#servicos">O Que Resolvo</a></li>
+                        <li><a href="consultoria.html#sectores">Por Sector</a></li>
+                    </ul>
+                </li>
+                <li><a href="presenca-digital.html">Sites em 48h</a></li>
+                <li><a href="consultoria.html#portfolio">Portfólio</a></li>
+                <li><a href="consultoria.html#precos">Preços</a></li>
+                <li><a href="consultoria.html#contactos">Contactos</a></li>
+            </ul>
+            <div class="lang-switch">
+                <span class="lang-switch-label">Select language</span>
+                <a href="en/consultoria.html" class="lang-flag" hreflang="en" title="View this page in English" aria-label="View this page in English">
+                    <span class="flag-on"><svg viewBox="0 0 60 60" aria-hidden="true"><rect width="60" height="60" fill="#DA291C"/><rect width="24" height="60" fill="#046A38"/><circle cx="24" cy="30" r="11" fill="#FFE900" stroke="#046A38" stroke-width="1.5"/><circle cx="24" cy="30" r="6.5" fill="#DA291C" stroke="#FFFFFF" stroke-width="1.5"/></svg></span>
+                    <span class="flag-off"><svg viewBox="0 0 60 60" aria-hidden="true"><rect width="60" height="60" fill="#012169"/><path d="M0 0 60 60M60 0 0 60" stroke="#FFFFFF" stroke-width="12"/><path d="M0 0 60 60M60 0 0 60" stroke="#C8102E" stroke-width="6"/><path d="M30 0V60M0 30H60" stroke="#FFFFFF" stroke-width="20"/><path d="M30 0V60M0 30H60" stroke="#C8102E" stroke-width="12"/></svg></span>
+                </a>
+            </div>
+            <div class="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fas fa-sparkles"></i> 30 Anos de Experiência em Tecnologia
+            </div>
+            <h1>André Carmo</h1>
+            <h1>O trabalho que trava o seu negócio.</h1>
+            <p class="hero-subtitle">
+                Não vendo software. Ouço o problema, projeto a solução e implemento em dias.
+                Atendimento, agendamentos, gestão de clientes: o seu negócio a funcionar
+                sem depender de si para tudo.
+            </p>
+            <p class="hero-tagline">Engenheiro de IA · agentes LLM e automação em produção desde 2025 · 30 anos em TI</p>
+            <div class="hero-cta">
+                <a href="#contactos" class="btn btn-primary">
+                    <i class="fas fa-comments"></i> Fale Comigo 20 Minutos
+                </a>
+                <a href="#portfolio" class="btn btn-secondary">
+                    <i class="fas fa-eye"></i> Ver Projetos
+                </a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-number">30+</span>
+                    <span class="stat-label">Anos em TI</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">48h</span>
+                    <span class="stat-label">Entrega Rápida</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">&euro;0</span>
+                    <span class="stat-label">Primeira Conversa</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about" id="sobre">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-tag">Sobre Mim</span>
+                <h2 class="section-title">Um consultor que resolve. Depois implementa.</h2>
+                <p class="section-subtitle">
+                    30 anos a resolver problemas operacionais em empresas portuguesas. O meu trabalho
+                    começa com uma pergunta simples: o que está a custar mais tempo e dinheiro ao seu negócio?
+                </p>
+            </div>
+            <div class="about-grid">
+                <div class="about-image fade-in">
+                    <img src="images/hero-tech.jpg" alt="Tecnologia IA">
+                </div>
+                <div class="about-content fade-in">
+                    <h3>Porque Escolher Trabalhar Comigo?</h3>
+                    <p>
+                        Sou engenheiro de IA especializado em automação. Desde 2025 concebo, construo e opero
+                        agentes LLM e automações de processos em produção para PME e profissões liberais: agentes
+                        de WhatsApp que atendem, qualificam e marcam 24 horas por dia, assistentes de pesquisa e
+                        redação sobre os documentos da empresa, e integrações entre CRM, ERP, agenda, email e
+                        mensagens. Por trás estão 30 anos em TI, incluindo 5 anos em equipas de engenharia de
+                        software na Altran e na Capgemini Engineering e uma década a gerir infraestrutura. É isso
+                        que torna os sistemas prontos para produção: testes por cenários, guardrails e recurso a
+                        humano em cada implementação. O meu trabalho começa com uma pergunta simples: o que está
+                        a custar mais tempo ou clientes ao seu negócio.
+                    </p>
+                    <ul class="experience-list">
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span>Diagnóstico gratuito do que está a travar o negócio</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span>Soluções à medida, não produtos de prateleira</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span>Implementação em 24-48h, sem impacto na operação</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span>Formação incluída e suporte contínuo</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span>Sem contratos longos: resultados antes de pagamento</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="services-preview" id="servicos">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-tag">O Que Resolvo</span>
+                <h2 class="section-title">O seu negócio tem um destes problemas?</h2>
+                <p class="section-subtitle">
+                    Cada solução nasce de um problema real. Reconhece algum?
+                </p>
+            </div>
+            <div class="services-links-grid">
+                <a href="chatbots-whatsapp.html" class="service-link-card fade-in">
+                    <i class="fas fa-phone-slash service-link-icon"></i>
+                    <h3>Ligações perdidas fora de horas</h3>
+                    <p>
+                        O cliente liga depois das 18h e não há ninguém. No dia seguinte já escolheu outro.
+                        Resolvo isto com atendimento automático 24/7.
+                    </p>
+                    <span class="service-link-btn">
+                        Ver Solução <i class="fas fa-arrow-right"></i>
+                    </span>
+                </a>
+                <a href="agendamento-automatico.html" class="service-link-card fade-in">
+                    <i class="fas fa-calendar-xmark service-link-icon"></i>
+                    <h3>Agenda com buracos e faltas</h3>
+                    <p>
+                        Clientes que não aparecem, horas desperdiçadas, recepcionista ao telefone
+                        em vez de atender. Resolvo com agendamento e lembretes automáticos.
+                    </p>
+                    <span class="service-link-btn">
+                        Ver Solução <i class="fas fa-arrow-right"></i>
+                    </span>
+                </a>
+                <a href="qualificacao-leads.html" class="service-link-card fade-in">
+                    <i class="fas fa-user-clock service-link-icon"></i>
+                    <h3>Leads que chegam e não convertem</h3>
+                    <p>
+                        Contactos que pedem informação e desaparecem. Tempo gasto em pessoas
+                        que nunca iam comprar. Resolvo com qualificação automática.
+                    </p>
+                    <span class="service-link-btn">
+                        Ver Solução <i class="fas fa-arrow-right"></i>
+                    </span>
+                </a>
+                <a href="automacao-emails.html" class="service-link-card fade-in">
+                    <i class="fas fa-inbox service-link-icon"></i>
+                    <h3>Caixa de e-mail que nunca esvazia</h3>
+                    <p>
+                        Responder e-mails consome horas que deviam ser para o negócio.
+                        Resolvo com triagem automática, respostas e follow-ups programados.
+                    </p>
+                    <span class="service-link-btn">
+                        Ver Solução <i class="fas fa-arrow-right"></i>
+                    </span>
+                </a>
+                <a href="integracao-sistemas.html" class="service-link-card fade-in">
+                    <i class="fas fa-link-slash service-link-icon"></i>
+                    <h3>Dados em sítios diferentes, sem ligar</h3>
+                    <p>
+                        Informação no Excel, outra no CRM, outra na fatura. Alguém faz
+                        copy-paste. Resolvo conectando os sistemas entre si.
+                    </p>
+                    <span class="service-link-btn">
+                        Ver Solução <i class="fas fa-arrow-right"></i>
+                    </span>
+                </a>
+                <a href="agentes-ia.html" class="service-link-card fade-in">
+                    <i class="fas fa-clock-rotate-left service-link-icon"></i>
+                    <h3>Tarefas repetitivas que roubam horas</h3>
+                    <p>
+                        Documentos para analisar, relatórios para preparar, decisões
+                        de rotina. Resolvo com assistentes que fazem esse trabalho por si.
+                    </p>
+                    <span class="service-link-btn">
+                        Ver Solução <i class="fas fa-arrow-right"></i>
+                    </span>
+                </a>
+            </div>
+        </div>
+	    </section>
+
+    <section class="services-preview" id="sectores">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-tag">Por Sector</span>
+                <h2 class="section-title">Trabalho no Seu Sector</h2>
+                <p class="section-subtitle">
+                    Problemas diferentes, soluções à medida. Escolha o seu sector.
+                </p>
+            </div>
+            <div class="services-links-grid">
+                <a href="clinicas-dentarias.html" class="service-link-card fade-in">
+                    <i class="fas fa-tooth service-link-icon"></i>
+                    <h3>Clínicas e Saúde</h3>
+                    <p>
+                        Pacientes que ligam fora de horas e não conseguem marcar consulta.
+                    </p>
+                    <span class="service-link-btn">
+                        Ver Solução <i class="fas fa-arrow-right"></i>
+                    </span>
+                </a>
+                <a href="imobiliarias.html" class="service-link-card fade-in">
+                    <i class="fas fa-home service-link-icon"></i>
+                    <h3>Imobiliárias</h3>
+                    <p>
+                        Leads do Idealista que não recebem resposta a tempo.
+                    </p>
+                    <span class="service-link-btn">
+                        Ver Solução <i class="fas fa-arrow-right"></i>
+                    </span>
+                </a>
+                <a href="agentes-ia.html" class="service-link-card fade-in">
+                    <i class="fas fa-file-invoice service-link-icon"></i>
+                    <h3>Contabilistas e TOC</h3>
+                    <p>
+                        Faturas e documentos acumulados para lançar manualmente.
+                    </p>
+                    <span class="service-link-btn">
+                        Ver Solução <i class="fas fa-arrow-right"></i>
+                    </span>
+                </a>
+                <a href="agendamento-automatico.html" class="service-link-card fade-in">
+                    <i class="fas fa-spa service-link-icon"></i>
+                    <h3>Estética e Bem-Estar</h3>
+                    <p>
+                        Marcações por telefone que ocupam a recepcionista a manhã toda.
+                    </p>
+                    <span class="service-link-btn">
+                        Ver Solução <i class="fas fa-arrow-right"></i>
+                    </span>
+                </a>
+                <a href="agentes-ia.html" class="service-link-card fade-in">
+                    <i class="fas fa-scale-balanced service-link-icon"></i>
+                    <h3>Advocacia e Jurídico</h3>
+                    <p>
+                        Pesquisa jurídica, revisão de contratos e triagem de email a consumir dias de trabalho.
+                    </p>
+                    <span class="service-link-btn">
+                        Ver Solução <i class="fas fa-arrow-right"></i>
+                    </span>
+                </a>
+                <a href="chatbots-whatsapp.html" class="service-link-card fade-in">
+                    <i class="fas fa-store service-link-icon"></i>
+                    <h3>Comércio e Restauração</h3>
+                    <p>
+                        Clientes sem resposta fora do horário comercial.
+                    </p>
+                    <span class="service-link-btn">
+                        Ver Solução <i class="fas fa-arrow-right"></i>
+                    </span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="services-preview" id="como-construo">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-tag">Como Construo</span>
+                <h2 class="section-title">Da Ideia ao Sistema em Produção</h2>
+                <p class="section-subtitle">
+                    A camada técnica por trás de cada solução.
+                </p>
+            </div>
+            <div class="services-links-grid">
+                <div class="service-link-card fade-in">
+                    <i class="fas fa-brain service-link-icon"></i>
+                    <h3>Agentes LLM</h3>
+                    <p>
+                        Claude API e Claude Agent SDK, OpenAI API, tool calling e structured outputs, MCP.
+                        Lógica conversacional em código (Python e TypeScript) onde os fluxos visuais chegam ao limite.
+                    </p>
+                </div>
+                <div class="service-link-card fade-in">
+                    <i class="fas fa-diagram-project service-link-icon"></i>
+                    <h3>Orquestração e Integração</h3>
+                    <p>
+                        n8n self-hosted, APIs REST, webhooks, WhatsApp Business API, Google Workspace e
+                        Microsoft 365, CRM e ERP dos clientes.
+                    </p>
+                </div>
+                <div class="service-link-card fade-in">
+                    <i class="fas fa-book-open service-link-icon"></i>
+                    <h3>Documentos e Conhecimento</h3>
+                    <p>
+                        RAG com embeddings e pesquisa híbrida em Supabase/pgvector, respostas com fontes e
+                        passagem a humano quando a confiança é baixa.
+                    </p>
+                </div>
+                <div class="service-link-card fade-in">
+                    <i class="fas fa-clipboard-check service-link-icon"></i>
+                    <h3>Qualidade</h3>
+                    <p>
+                        Suite de regressão por cenários (pytest) a cada alteração de prompt ou de modelo,
+                        validação contra a agenda real antes de o utilizador ver a resposta, caminhos de recurso definidos.
+                    </p>
+                </div>
+                <div class="service-link-card fade-in">
+                    <i class="fas fa-server service-link-icon"></i>
+                    <h3>Operação</h3>
+                    <p>
+                        Docker em VPS, plataformas geridas ou servidor do cliente, logging estruturado com
+                        controlo de tokens e custo por conversa.
+                    </p>
+                </div>
+                <div class="service-link-card fade-in">
+                    <i class="fas fa-flag-checkered service-link-icon"></i>
+                    <h3>Entrega</h3>
+                    <p>
+                        Levantamento com o dono do negócio, priorização por impacto, primeira versão normalmente
+                        em 48 horas, documentação e passagem.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="portfolio" id="portfolio">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-tag">Portfólio</span>
+                <h2 class="section-title">Exemplos de Projetos</h2>
+                <p class="section-subtitle">
+                    Problemas típicos dos negócios com que trabalho e o que cada solução procura atingir.
+                </p>
+                <p class="portfolio-note"><i class="fas fa-circle-info"></i> Cenários ilustrativos: os valores são objetivos de projeto, não resultados medidos num cliente.</p>
+            </div>
+            <div class="portfolio-grid">
+                <div class="portfolio-item fade-in">
+                    <div class="portfolio-image">
+                        <i class="fas fa-tooth"></i>
+                    </div>
+                    <div class="portfolio-content">
+                        <span class="portfolio-tag">Saúde · cenário ilustrativo</span>
+                        <h3>Clínica Dentária Smile</h3>
+                        <p>
+                            <strong>O Problema:</strong> Pacientes a ligar para marcar consulta fora de horas, sem resposta, sem marcação.
+                            Implementação de atendimento automático via WhatsApp com agendamento e lembretes.
+                        </p>
+                        <div class="portfolio-stats">
+                            <div class="portfolio-stat">
+                                <span class="portfolio-stat-tag">Objetivo</span>
+                                <span class="portfolio-stat-value">70%</span>
+                                <span class="portfolio-stat-label">Menos Chamadas</span>
+                            </div>
+                            <div class="portfolio-stat">
+                                <span class="portfolio-stat-tag" aria-hidden="true">&nbsp;</span>
+                                <span class="portfolio-stat-value">48h</span>
+                                <span class="portfolio-stat-label">Tempo Implementação</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="portfolio-item fade-in">
+                    <div class="portfolio-image">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <div class="portfolio-content">
+                        <span class="portfolio-tag">Imobiliário · cenário ilustrativo</span>
+                        <h3>Imobiliária Casa Nova</h3>
+                        <p>
+                            <strong>O Problema:</strong> Leads do portal a chegar sem resposta a tempo: o cliente já tinha ido a outro.
+                            Sistema de qualificação automática e integração com gestão de propriedades.
+                        </p>
+                        <div class="portfolio-stats">
+                            <div class="portfolio-stat">
+                                <span class="portfolio-stat-tag">Objetivo</span>
+                                <span class="portfolio-stat-value">3x</span>
+                                <span class="portfolio-stat-label">Mais Leads Qualificados</span>
+                            </div>
+                            <div class="portfolio-stat">
+                                <span class="portfolio-stat-tag">Objetivo</span>
+                                <span class="portfolio-stat-value">5h</span>
+                                <span class="portfolio-stat-label">Poupadas por Dia</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="portfolio-item fade-in">
+                    <div class="portfolio-image">
+                        <i class="fas fa-spa"></i>
+                    </div>
+                    <div class="portfolio-content">
+                        <span class="portfolio-tag">Bem-Estar · cenário ilustrativo</span>
+                        <h3>Centro de Estética Belle</h3>
+                        <p>
+                            <strong>O Problema:</strong> Recepcionista ao telefone em vez de atender clientes presenciais. Agenda com buracos e faltas.
+                            Agendamento automático com confirmações e gestão de lista de espera.
+                        </p>
+                        <div class="portfolio-stats">
+                            <div class="portfolio-stat">
+                                <span class="portfolio-stat-tag">Objetivo</span>
+                                <span class="portfolio-stat-value">40%</span>
+                                <span class="portfolio-stat-label">Menos Faltas</span>
+                            </div>
+                            <div class="portfolio-stat">
+                                <span class="portfolio-stat-tag" aria-hidden="true">&nbsp;</span>
+                                <span class="portfolio-stat-value">24/7</span>
+                                <span class="portfolio-stat-label">Disponibilidade</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="portfolio-item fade-in">
+                    <div class="portfolio-image">
+                        <i class="fas fa-scale-balanced"></i>
+                    </div>
+                    <div class="portfolio-content">
+                        <span class="portfolio-tag">Jurídico · cenário ilustrativo</span>
+                        <h3>Escritório de Advogados</h3>
+                        <p><strong>Problema:</strong> Pesquisa jurídica, revisão de contratos e triagem de email a consumir dias de trabalho do advogado.</p>
+                        <p><strong>Solução:</strong> Assistente de pesquisa e redação à medida do escritório, que agrega códigos legais, analisa
+                            contratos e redige a partir de modelos estruturados. A última palavra é sempre do advogado.</p>
+                        <div class="portfolio-stats">
+                            <div class="portfolio-stat">
+                                <span class="portfolio-stat-tag">Objetivo</span>
+                                <span class="portfolio-stat-value">8h para 1h</span>
+                                <span class="portfolio-stat-label">Tempo por Tarefa</span>
+                            </div>
+                            <div class="portfolio-stat">
+                                <span class="portfolio-stat-tag" aria-hidden="true">&nbsp;</span>
+                                <span class="portfolio-stat-value">Python</span>
+                                <span class="portfolio-stat-label">À Medida</span>
+                            </div>
+                        </div>
+                        <p class="portfolio-item-note">Tarefa típica: 30 min assistidos pela IA e 30 min de revisão.</p>
+                    </div>
+                </div>
+                <div class="portfolio-item fade-in">
+                    <div class="portfolio-image">
+                        <i class="fas fa-magnifying-glass"></i>
+                    </div>
+                    <div class="portfolio-content">
+                        <span class="portfolio-tag">Conhecimento · cenário ilustrativo</span>
+                        <h3>Assistente Documentos</h3>
+                        <p><strong>Problema:</strong> Respostas técnicas e documentais a depender de quem sabe onde está a informação.</p>
+                        <p><strong>Solução:</strong> Assistente RAG sobre os documentos da empresa (Supabase/pgvector): responde com fontes e passa
+                            a um humano, com todo o contexto, quando a confiança é baixa.</p>
+                        <div class="portfolio-stats">
+                            <div class="portfolio-stat">
+                                <span class="portfolio-stat-tag">Objetivo</span>
+                                <span class="portfolio-stat-value"><i class="fas fa-check"></i></span>
+                                <span class="portfolio-stat-label">Respostas com Fontes</span>
+                            </div>
+                            <div class="portfolio-stat">
+                                <span class="portfolio-stat-tag" aria-hidden="true">&nbsp;</span>
+                                <span class="portfolio-stat-value"><i class="fas fa-check"></i></span>
+                                <span class="portfolio-stat-label">Passagem a Humano</span>
+                            </div>
+                        </div>
+                        <p class="portfolio-item-note" aria-hidden="true">&nbsp;<br>&nbsp;</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="process">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-tag">Como Funciona</span>
+                <h2 class="section-title">Diagnóstico. Solução. Implementação.</h2>
+                <p class="section-subtitle">
+                    De ideia a implementação em poucos dias, sem complicações técnicas para si.
+                </p>
+            </div>
+            <div class="process-steps">
+                <div class="process-step fade-in">
+                    <div class="step-number">1</div>
+                    <h3>Ouvimos o Problema</h3>
+                    <p>Conversa de 20 minutos para perceber o que está a custar mais tempo e dinheiro ao seu negócio.</p>
+                </div>
+                <div class="process-step fade-in">
+                    <div class="step-number">2</div>
+                    <h3>Desenhamos a Solução</h3>
+                    <p>Proposta à medida do problema, não um produto genérico. Orçamento transparente e prazo definido.</p>
+                </div>
+                <div class="process-step fade-in">
+                    <div class="step-number">3</div>
+                    <h3>Implementamos em Dias</h3>
+                    <p>Desenvolvimento e configuração sem impacto na operação. Normalmente concluído em 24-48 horas.</p>
+                </div>
+                <div class="process-step fade-in">
+                    <div class="step-number">4</div>
+                    <h3>Ficamos Disponíveis</h3>
+                    <p>Formação incluída e suporte contínuo. Sem contratos longos: os resultados falam primeiro.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="equipas">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-tag">Disponibilidade</span>
+                <h2 class="section-title">Trabalho com Equipas</h2>
+                <p class="section-subtitle">
+                    Além dos projetos para PME, estou disponível para funções de engenharia de IA e automação,
+                    remoto ou na área do Porto, como freelancer ou em contrato.
+                </p>
+            </div>
+            <div class="hero-cta">
+                <a href="cv/Andre_Carmo_CV.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                    <i class="fas fa-file-arrow-down"></i> Descarregar CV (PDF)
+                </a>
+                <a href="https://www.linkedin.com/in/stonedge" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                    <i class="fab fa-linkedin-in"></i> LinkedIn
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="pricing" id="precos">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-tag">Orçamento Personalizado</span>
+                <h2 class="section-title">Soluções à Medida do Seu Negócio</h2>
+                <p class="section-subtitle">
+                    Primeiro falamos. Depois percebo o problema. Só então há proposta, transparente e sem surpresas.
+                    Cada empresa tem necessidades únicas e o orçamento reflete isso.
+                </p>
+            </div>
+            <div class="fade-in" style="max-width: 760px; margin: 2.5rem auto 0; padding: 2rem; border: 1px solid var(--electric-blue); border-radius: 16px; background: var(--glass-bg); display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center; justify-content: space-between;">
+                <div style="flex: 1 1 320px;">
+                    <span class="section-tag" style="margin-bottom: .6rem;">Preço à vista</span>
+                    <h3 style="font-size: 1.4rem; margin: .4rem 0;">Presença digital em 48h</h3>
+                    <p style="color: var(--text-gray);">Página própria para negócios que vivem do Instagram, do Facebook e do telefone. Maquete privada sem custo antes de decidir.</p>
+                </div>
+                <div style="text-align: center;">
+                    <div style="color: var(--text-gray); font-size: .9rem;">desde</div>
+                    <div style="font-size: 2.6rem; font-weight: 800; line-height: 1.1;">290 €</div>
+                    <a href="presenca-digital.html" class="btn btn-secondary" style="margin-top: .8rem;">Ver como funciona</a>
+                </div>
+            </div>
+            <div class="fade-in" style="max-width: 760px; margin: 1.5rem auto 0; padding: 2rem; border: 1px solid var(--glass-border); border-radius: 16px; background: var(--glass-bg); display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center; justify-content: space-between;">
+                <div style="flex: 1 1 320px;">
+                    <span class="section-tag" style="margin-bottom: .6rem;">Para quem já faz anúncios</span>
+                    <h3 style="font-size: 1.4rem; margin: .4rem 0;">Lead em 60 segundos</h3>
+                    <p style="color: var(--text-gray);">Cada contacto que chega por anúncio ou formulário recebe resposta no WhatsApp em menos de um minuto, é qualificado e, se fizer sentido, sai com marcação.</p>
+                    <p style="color: var(--electric-blue); font-size: .9rem; margin-top: .6rem;">Preço de fundador até 22 de dezembro: arranque a 290 €, início em janeiro.</p>
+                </div>
+                <div style="text-align: center;">
+                    <div style="color: var(--text-gray); font-size: .9rem;">desde</div>
+                    <div style="font-size: 2.2rem; font-weight: 800; line-height: 1.1;">490 €</div>
+                    <div style="color: var(--text-gray); font-size: .9rem;">de arranque + 99 € por mês</div>
+                    <a href="qualificacao-leads.html" class="btn btn-secondary" style="margin-top: .8rem;">Ver como funciona</a>
+                </div>
+            </div>
+            <p class="fade-in" style="max-width: 760px; margin: 1rem auto 0; color: var(--text-gray); font-size: .85rem; text-align: center;">A mensalidade inclui alojamento, manutenção e ajustes. As taxas por mensagem cobradas pela Meta, quando existem, são faturadas ao custo.</p>
+            <div style="text-align: center; margin-top: 3rem;">
+                <p style="color: var(--text-gray); margin-bottom: 1.5rem;">Automação e agentes de IA: orçamento à medida, depois de uma conversa de 20 minutos.</p>
+                <a href="#contactos" class="btn btn-primary" style="font-size: 1.2rem; padding: 1.2rem 3rem;">
+                    <i class="fas fa-paper-plane"></i> Pedir Proposta Gratuita
+                </a>
+                <div style="margin-top: 3rem; display: flex; justify-content: center; gap: 3rem; flex-wrap: wrap; color: var(--text-gray);">
+                    <div style="text-align: center;">
+                        <i class="fas fa-check-circle" style="color: var(--electric-blue); font-size: 1.5rem; margin-bottom: 0.5rem;"></i>
+                        <p style="font-size: 0.9rem;">Proposta em 24h</p>
+                    </div>
+                    <div style="text-align: center;">
+                        <i class="fas fa-check-circle" style="color: var(--electric-blue); font-size: 1.5rem; margin-bottom: 0.5rem;"></i>
+                        <p style="font-size: 0.9rem;">Sem Obrigação de Avanço</p>
+                    </div>
+                    <div style="text-align: center;">
+                        <i class="fas fa-check-circle" style="color: var(--electric-blue); font-size: 1.5rem; margin-bottom: 0.5rem;"></i>
+                        <p style="font-size: 0.9rem;">Implementação 24-48h</p>
+                    </div>
+                    <div style="text-align: center;">
+                        <i class="fas fa-check-circle" style="color: var(--electric-blue); font-size: 1.5rem; margin-bottom: 0.5rem;"></i>
+                        <p style="font-size: 0.9rem;">Suporte Contínuo</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contactos">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-tag">Contacto</span>
+                <h2 class="section-title">Vamos Conversar</h2>
+                <p class="section-subtitle">
+                    Tem um problema operacional que está a custar tempo ou clientes? Conte-me.
+                </p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info fade-in">
+                    <h3>Fale Comigo Diretamente</h3>
+                    <p>
+                        Estou disponível para uma conversa de 20 minutos. Sem apresentações de vendas.
+                        Ouço o problema e digo honestamente se posso ajudar.
+                    </p>
+                    <div class="contact-methods">
+                        <div class="contact-method">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h4>Telefone/WhatsApp</h4>
+                                <p>+351 912 405 722</p>
+                            </div>
+                        </div>
+                        <div class="contact-method">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h4>E-mail</h4>
+                                <p>geral@andrecarmo.pt</p>
+                            </div>
+                        </div>
+                        <div class="contact-method">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h4>Localização</h4>
+                                <p>Portugal</p>
+                            </div>
+                        </div>
+                        <div class="contact-method">
+                            <div class="contact-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h4>Disponibilidade</h4>
+                                <p>Seg-Sex: 9h às 18h | Resposta em 24h</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form fade-in">
+                    <form id="contactForm" action="https://formspree.io/f/xgoleojl" method="POST">
+                        <input type="hidden" name="_subject" value="Novo contacto via website: André Carmo">
+                        
+                        <div class="form-group">
+                            <label for="name">Nome Completo *</label>
+                            <input type="text" id="name" name="name" required placeholder="O seu nome">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">E-mail *</label>
+                            <input type="email" id="email" name="email" required placeholder="seu@email.pt">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">Telefone</label>
+                            <input type="tel" id="phone" name="telefone" placeholder="+351 9XX XXX XXX">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="company">Nome da Empresa</label>
+                            <input type="text" id="company" name="empresa" placeholder="Nome da sua empresa">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="service">Serviço de Interesse *</label>
+                            <select id="service" name="servico" required>
+                                <option value="">Selecione uma opção</option>
+                                <option value="chatbot">Atendimento automático (WhatsApp)</option>
+                                <option value="agendamento">Gestão de agenda e marcações</option>
+                                <option value="leads">Captação e qualificação de clientes</option>
+                                <option value="email">Comunicação automática por e-mail</option>
+                                <option value="integracao">Integração de ferramentas / sistemas</option>
+                                <option value="conversa">Não sei bem, quero só conversar</option>
+                                <option value="outro">Outro</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Mensagem</label>
+                            <textarea id="message" name="mensagem" placeholder="Descreva brevemente o que precisa ou as suas dúvidas..."></textarea>
+                        </div>
+
+                        <input type="text" name="_gotcha" style="display:none">
+
+                        <button type="submit" class="btn btn-primary" style="width: 100%;" id="submitBtn">
+                            <i class="fas fa-paper-plane"></i> Enviar Mensagem
+                        </button>
+
+                        <div id="successMessage" style="display: none; margin-top: 2rem; padding: 2rem; background: rgba(0, 212, 255, 0.1); border: 1px solid var(--electric-blue); border-radius: 15px; text-align: center;">
+                            <i class="fas fa-check-circle" style="font-size: 3rem; color: var(--electric-blue); margin-bottom: 1rem;"></i>
+                            <h3 style="color: var(--electric-blue); margin-bottom: 0.5rem; font-size: 1.5rem;">Mensagem Enviada!</h3>
+                            <p style="color: var(--text-gray); margin-bottom: 1rem;">Obrigado pelo contacto. Responderei em breve, normalmente dentro de 24 horas.</p>
+                            <p style="color: var(--text-gray); font-size: 0.9rem;">Se precisar de algo urgente: <strong style="color: var(--electric-blue);">+351 912 405 722</strong></p>
+                        </div>
+
+                        <div id="errorMessage" style="display: none; margin-top: 2rem; padding: 1.5rem; background: rgba(255, 0, 0, 0.1); border: 1px solid #ff4444; border-radius: 10px; text-align: center;">
+                            <i class="fas fa-exclamation-circle" style="font-size: 2rem; color: #ff4444; margin-bottom: 0.5rem;"></i>
+                            <h3 style="color: #ff4444; margin-bottom: 0.5rem;">Erro ao Enviar</h3>
+                            <p style="color: var(--text-gray); font-size: 0.9rem;">Por favor, tente novamente ou contacte-me diretamente pelo telefone.</p>
+                        </div>
+
+                        <p style="margin-top: 1rem; font-size: 0.85rem; color: var(--text-gray); text-align: center;">
+                            <i class="fas fa-lock"></i> Os seus dados estão protegidos e nunca serão partilhados.
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <a href="consultoria.html" class="logo">
+                    <i class="fas fa-robot"></i>
+                    André Carmo
+                </a>
+                <p>
+                    Engenheiro de IA e automação para PME em Portugal.
+                    30 anos em TI, agentes e integrações em produção desde 2025.
+                </p>
+                <div class="social-links">
+                    <a href="https://www.linkedin.com/in/stonedge" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="https://wa.me/351912405722" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    <a href="mailto:geral@andrecarmo.pt" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4>Links Rápidos</h4>
+                <ul>
+                    <li><a href="consultoria.html#inicio">Início</a></li>
+                    <li><a href="consultoria.html#sobre">Sobre</a></li>
+                    <li><a href="consultoria.html#servicos">Clientes</a></li>
+                    <li><a href="presenca-digital.html">Sites em 48h</a></li>
+                    <li><a href="consultoria.html#portfolio">Portfólio</a></li>
+                    <li><a href="consultoria.html#precos">Preços</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Soluções</h4>
+                <ul>
+                    <li><a href="chatbots-whatsapp.html">Chatbots WhatsApp</a></li>
+                    <li><a href="agendamento-automatico.html">Agendamento Automático</a></li>
+                    <li><a href="qualificacao-leads.html">Qualificação de Leads</a></li>
+                    <li><a href="automacao-emails.html">Automação de E-mails</a></li>
+                    <li><a href="integracao-sistemas.html">Integração de Sistemas</a></li>
+                    <li><a href="agentes-ia.html">Agentes de IA</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="politica-privacidade.html">Política de Privacidade</a></li>
+                    <li><a href="politica-privacidade.html#termos">Termos de Serviço</a></li>
+                    <li><a href="politica-privacidade.html#direitos">RGPD - Os Seus Direitos</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 André Carmo. Todos os direitos reservados. | NIF: 217 056 903</p>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Fade in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // AJAX Form Submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const form = this;
+            const submitBtn = document.getElementById('submitBtn');
+            const successMsg = document.getElementById('successMessage');
+            const errorMsg = document.getElementById('errorMessage');
+            
+            // Desativa o botão durante o envio
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> A enviar...';
+            
+            // Prepara os dados
+            const formData = new FormData(form);
+            
+            // Envia via AJAX
+            fetch(form.action, {
+                method: 'POST',
+                body: formData,
+                headers: {
+                    'Accept': 'application/json'
+                }
+            })
+            .then(response => {
+                if (response.ok) {
+                    // Esconde o formulário e mostra sucesso
+                    form.querySelectorAll('.form-group, #submitBtn').forEach(el => {
+                        el.style.display = 'none';
+                    });
+                    successMsg.style.display = 'block';
+                    
+                    // Scroll para a mensagem
+                    successMsg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                } else {
+                    throw new Error('Erro no servidor');
+                }
+            })
+            .catch(error => {
+                // Mostra erro
+                errorMsg.style.display = 'block';
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Tentar Novamente';
+            });
+        });
+
+        // Mobile menu toggle
+        document.querySelector('.mobile-menu').addEventListener('click', function() {
+            var navLinks = document.querySelector('.nav-links');
+            var isOpen = navLinks.style.display === 'flex';
+            navLinks.style.display = isOpen ? 'none' : 'flex';
+            navLinks.style.flexDirection = 'column';
+            navLinks.style.position = 'absolute';
+            navLinks.style.top = '100%';
+            navLinks.style.left = '0';
+            navLinks.style.right = '0';
+            navLinks.style.background = 'rgba(0,8,20,0.98)';
+            navLinks.style.padding = '1rem 2rem';
+            navLinks.style.borderBottom = '1px solid rgba(0,212,255,0.2)';
+        });
+    </script>
+    <script src="cookie-consent.js"></script>
+</body>
+
+</html>

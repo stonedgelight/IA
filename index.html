@@ -3,12 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>André Carmo | Engenheiro de IA · Automação e Agentes para PME</title>
-    <meta name="description" content="Agentes de IA e automação em produção para PME e profissões liberais: atendimento e marcações por WhatsApp, qualificação de leads, assistentes sobre documentos e integração com CRM e ERP. Primeira versão em 48 horas.">
+    <title>André Carmo | Sistemas, automação e IA</title>
+    <meta name="description" content="Engenheiro de Eletrónica e Telecomunicações, com trinta anos a desenhar, integrar e testar sistemas. Projetos em consultoria de automação e IA, impacto social, uma app de hábitos e uma oficina de código aberto.">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
+
         :root {
             --primary-blue: #0066cc;
             --dark-blue: #001a33;
@@ -846,79 +847,163 @@
             .mobile-menu { margin-left: 1.25rem; }
         }
         @media (max-width: 560px) { .lang-switch-label { display: none; } }
+
+        /* ===== Projetos do hub ===== */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+            gap: 2rem;
+        }
+        @media (min-width: 1000px) { .projects-grid { grid-template-columns: repeat(2, 1fr); } }
+        .project-card {
+            --project-accent: var(--electric-blue);
+            display: flex;
+            flex-direction: column;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-top: 3px solid var(--project-accent);
+            border-radius: 20px;
+            padding: 2rem;
+            text-decoration: none;
+            color: inherit;
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .project-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--project-accent);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+        }
+        .project-card:focus-visible {
+            outline: 2px solid var(--project-accent);
+            outline-offset: 3px;
+        }
+        .project-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            color: var(--deep-space);
+            background: var(--project-accent);
+            margin-bottom: 1.5rem;
+        }
+        .project-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.75rem;
+            color: var(--text-light);
+        }
+        .project-card > p {
+            color: var(--text-gray);
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .project-tag {
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 0.3rem 0.85rem;
+            border-radius: 50px;
+            border: 1px solid var(--project-accent);
+            color: var(--project-accent);
+        }
+        .project-tag.state {
+            background: var(--project-accent);
+            color: var(--deep-space);
+        }
+        .project-go {
+            margin-top: auto;
+            color: var(--project-accent);
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .project-go i { transition: transform 0.3s ease; }
+        .project-card:hover .project-go i { transform: translateX(5px); }
+        .project-consultoria { --project-accent: #00d4ff; }
+        .project-stonedgeworld { --project-accent: #2563eb; }
+        .project-1pc { --project-accent: #e8a33d; }
+        .project-oficina { --project-accent: #34d399; }
+        .about-text { max-width: 820px; margin: 0 auto; }
+        .about-text p { color: var(--text-gray); font-size: 1.05rem; margin-bottom: 1.25rem; }
+        .contact-simple {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            justify-content: center;
+            margin-bottom: 2.5rem;
+        }
+        .contact-simple .contact-method { min-width: 280px; text-decoration: none; }
+        .contact-simple .contact-method:hover { border-color: var(--electric-blue); transform: translateY(-3px); }
+        .contact-note {
+            text-align: center;
+            color: var(--text-gray);
+            font-size: 0.95rem;
+        }
+        .contact-note a { color: var(--electric-blue); }
+        @media (prefers-reduced-motion: reduce) {
+            .project-card, .project-go i, .contact-simple .contact-method { transition: none; }
+            .project-card:hover, .contact-simple .contact-method:hover { transform: none; }
+        }
     </style>
     <link rel="canonical" href="https://andrecarmo.pt/">
     <link rel="alternate" hreflang="pt-PT" href="https://andrecarmo.pt/">
     <link rel="alternate" hreflang="en" href="https://andrecarmo.pt/en/">
     <link rel="alternate" hreflang="x-default" href="https://andrecarmo.pt/">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <meta name="author" content="André Carmo">
 
-<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <!-- Open Graph -->
+    <meta property="og:type" content="profile">
+    <meta property="og:title" content="André Carmo | Sistemas, automação e IA">
+    <meta property="og:description" content="Engenheiro de Eletrónica e Telecomunicações, com trinta anos a desenhar, integrar e testar sistemas. Projetos em consultoria de automação e IA, impacto social, uma app de hábitos e uma oficina de código aberto.">
+    <meta property="og:url" content="https://andrecarmo.pt/">
+    <meta property="og:site_name" content="André Carmo">
 
-<meta name="author" content="André Carmo">
-<meta name="keywords" content="engenheiro de IA, agentes de IA, automação com inteligência artificial, LLM, RAG, n8n, chatbots WhatsApp, automação de processos, integração de sistemas, PME Portugal, Porto">
-
-<!-- Open Graph -->
-<meta property="og:type" content="website">
-<meta property="og:title" content="André Carmo | Engenheiro de IA · Automação e Agentes para PME">
-<meta property="og:description" content="Agentes de IA e automação em produção para PME e profissões liberais: atendimento e marcações por WhatsApp, qualificação de leads, assistentes sobre documentos e integração com CRM e ERP. Primeira versão em 48 horas.">
-<meta property="og:url" content="https://andrecarmo.pt ">
-<meta property="og:site_name" content="André Carmo">
-
-<!-- Twitter -->
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="André Carmo | Engenheiro de IA · Automação e Agentes para PME">
-<meta name="twitter:description" content="Agentes de IA e automação em produção para PME e profissões liberais: atendimento e marcações por WhatsApp, qualificação de leads, assistentes sobre documentos e integração com CRM e ERP. Primeira versão em 48 horas.">
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="André Carmo | Sistemas, automação e IA">
+    <meta name="twitter:description" content="Engenheiro de Eletrónica e Telecomunicações, com trinta anos a desenhar, integrar e testar sistemas. Projetos em consultoria de automação e IA, impacto social, uma app de hábitos e uma oficina de código aberto.">
 </head>
 <body>
     <script type="application/ld+json">
 {
-  "@context": "https://schema.org ",
+  "@context": "https://schema.org",
   "@type": "Person",
   "name": "André Carmo",
-  "url": "https://andrecarmo.pt ",
-  "image": "https://andrecarmo.pt/favicon.png ",
-  "jobTitle": "Engenheiro de IA e Automação",
-  "worksFor": {
-    "@type": "Organization",
-    "name": "André Carmo – Engenharia de IA e Automação"
+  "url": "https://andrecarmo.pt/",
+  "image": "https://andrecarmo.pt/favicon.svg",
+  "jobTitle": "Engenheiro de Eletrónica e Telecomunicações",
+  "alumniOf": {
+    "@type": "CollegeOrUniversity",
+    "name": "Universidade de Aveiro"
   },
   "address": {
     "@type": "PostalAddress",
     "addressCountry": "PT"
   },
   "knowsAbout": [
-    "Agentes LLM",
+    "Arquitetura de Sistemas",
+    "Telecomunicações",
     "Automação de Processos",
-    "Chatbots WhatsApp",
+    "Agentes LLM",
     "RAG",
     "n8n",
-    "Integração de APIs",
-    "Agentes de IA"
+    "Testes Funcionais (QA)"
   ],
   "sameAs": [
-    "https://www.linkedin.com/in/stonedge "
+    "https://www.linkedin.com/in/stonedge"
   ]
-}
-</script>
-    <script type="application/ld+json">
-{
-  "@context": "https://schema.org ",
-  "@type": "Service",
-  "serviceType": "Consultoria e Eficiência Operacional para PMEs",
-  "provider": {
-    "@type": "Person",
-    "name": "André Carmo"
-  },
-  "areaServed": {
-    "@type": "Country",
-    "name": "Portugal"
-  },
-  "offers": {
-    "@type": "Offer",
-    "priceCurrency": "EUR",
-    "availability": "https://schema.org/InStock "
-  },
-  "description": "Resolvo os problemas operacionais que travam PMEs portuguesas: atendimento perdido, agenda com buracos, processos manuais e dados em silos. Implementação em 24-48h."
 }
 </script>
     <nav id="navbar">
@@ -928,19 +1013,11 @@
                 André Carmo
             </a>
             <ul class="nav-links">
-                <li><a href="index.html#inicio">Início</a></li>
-                <li><a href="index.html#sobre">Sobre</a></li>
-                <li class="nav-dropdown">
-                    <a href="index.html#servicos" class="nav-dropdown-toggle">Clientes <i class="fas fa-chevron-down"></i></a>
-                    <ul class="nav-dropdown-menu">
-                        <li><a href="index.html#servicos">O Que Resolvo</a></li>
-                        <li><a href="index.html#sectores">Por Sector</a></li>
-                    </ul>
-                </li>
-                <li><a href="presenca-digital.html">Sites em 48h</a></li>
-                <li><a href="index.html#portfolio">Portfólio</a></li>
-                <li><a href="index.html#precos">Preços</a></li>
-                <li><a href="index.html#contactos">Contactos</a></li>
+                <li><a href="#inicio">Início</a></li>
+                <li><a href="#sobre">Sobre</a></li>
+                <li><a href="#projetos">Projetos</a></li>
+                <li><a href="oficina.html">Oficina</a></li>
+                <li><a href="#contacto">Contacto</a></li>
             </ul>
             <div class="lang-switch">
                 <span class="lang-switch-label">Select language</span>
@@ -958,37 +1035,23 @@
     <section class="hero" id="inicio">
         <div class="hero-content">
             <div class="hero-badge">
-                <i class="fas fa-sparkles"></i> 30 Anos de Experiência em Tecnologia
+                <i class="fas fa-microchip"></i> Eletrónica, telecomunicações e automação
             </div>
             <h1>André Carmo</h1>
-            <h1>O trabalho que trava o seu negócio.</h1>
             <p class="hero-subtitle">
-                Não vendo software. Ouço o problema, projeto a solução e implemento em dias.
-                Atendimento, agendamentos, gestão de clientes: o seu negócio a funcionar
-                sem depender de si para tudo.
+                Engenheiro de Eletrónica e Telecomunicações. Trinta anos a desenhar, integrar
+                e testar sistemas, hoje sobretudo com automação e IA.
             </p>
-            <p class="hero-tagline">Engenheiro de IA · agentes LLM e automação em produção desde 2025 · 30 anos em TI</p>
             <div class="hero-cta">
-                <a href="#contactos" class="btn btn-primary">
-                    <i class="fas fa-comments"></i> Fale Comigo 20 Minutos
+                <a href="#projetos" class="btn btn-primary">
+                    <i class="fas fa-layer-group"></i> Ver projetos
                 </a>
-                <a href="#portfolio" class="btn btn-secondary">
-                    <i class="fas fa-eye"></i> Ver Projetos
+                <a href="cv/Andre_Carmo_CV.pdf" class="btn btn-secondary" download>
+                    <i class="fas fa-file-arrow-down"></i> Descarregar CV
                 </a>
-            </div>
-            <div class="hero-stats">
-                <div class="stat">
-                    <span class="stat-number">30+</span>
-                    <span class="stat-label">Anos em TI</span>
-                </div>
-                <div class="stat">
-                    <span class="stat-number">48h</span>
-                    <span class="stat-label">Entrega Rápida</span>
-                </div>
-                <div class="stat">
-                    <span class="stat-number">&euro;0</span>
-                    <span class="stat-label">Primeira Conversa</span>
-                </div>
+                <a href="https://www.linkedin.com/in/stonedge" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
+                    <i class="fab fa-linkedin-in"></i> LinkedIn
+                </a>
             </div>
         </div>
     </section>
@@ -996,708 +1059,125 @@
     <section class="about" id="sobre">
         <div class="container">
             <div class="section-header fade-in">
-                <span class="section-tag">Sobre Mim</span>
-                <h2 class="section-title">Um consultor que resolve. Depois implementa.</h2>
-                <p class="section-subtitle">
-                    30 anos a resolver problemas operacionais em empresas portuguesas. O meu trabalho
-                    começa com uma pergunta simples: o que está a custar mais tempo e dinheiro ao seu negócio?
-                </p>
+                <span class="section-tag">Sobre</span>
+                <h2 class="section-title">Percurso</h2>
             </div>
-            <div class="about-grid">
-                <div class="about-image fade-in">
-                    <img src="images/hero-tech.jpg" alt="Tecnologia IA">
-                </div>
-                <div class="about-content fade-in">
-                    <h3>Porque Escolher Trabalhar Comigo?</h3>
-                    <p>
-                        Sou engenheiro de IA especializado em automação. Desde 2025 concebo, construo e opero
-                        agentes LLM e automações de processos em produção para PME e profissões liberais: agentes
-                        de WhatsApp que atendem, qualificam e marcam 24 horas por dia, assistentes de pesquisa e
-                        redação sobre os documentos da empresa, e integrações entre CRM, ERP, agenda, email e
-                        mensagens. Por trás estão 30 anos em TI, incluindo 5 anos em equipas de engenharia de
-                        software na Altran e na Capgemini Engineering e uma década a gerir infraestrutura. É isso
-                        que torna os sistemas prontos para produção: testes por cenários, guardrails e recurso a
-                        humano em cada implementação. O meu trabalho começa com uma pergunta simples: o que está
-                        a custar mais tempo ou clientes ao seu negócio.
-                    </p>
-                    <ul class="experience-list">
-                        <li>
-                            <i class="fas fa-check-circle"></i>
-                            <span>Diagnóstico gratuito do que está a travar o negócio</span>
-                        </li>
-                        <li>
-                            <i class="fas fa-check-circle"></i>
-                            <span>Soluções à medida, não produtos de prateleira</span>
-                        </li>
-                        <li>
-                            <i class="fas fa-check-circle"></i>
-                            <span>Implementação em 24-48h, sem impacto na operação</span>
-                        </li>
-                        <li>
-                            <i class="fas fa-check-circle"></i>
-                            <span>Formação incluída e suporte contínuo</span>
-                        </li>
-                        <li>
-                            <i class="fas fa-check-circle"></i>
-                            <span>Sem contratos longos: resultados antes de pagamento</span>
-                        </li>
-                    </ul>
-                </div>
+            <div class="about-text fade-in">
+                <p>
+                    Licenciei-me em Engenharia Eletrónica e Telecomunicações na Universidade de Aveiro.
+                    Desde aí passei por administração de sistemas, arquitetura de computadores,
+                    desenvolvimento frontend, gestão de empresas e testes funcionais (QA). Hoje trabalho
+                    sobretudo em automação e IA.
+                </p>
+                <p>
+                    O que trago de mais forte é a arquitetura de sistemas e a integração de IA com base
+                    em sinais, sensores, redes e telecomunicações: a camada onde o software encontra
+                    o equipamento que o alimenta.
+                </p>
             </div>
         </div>
     </section>
 
-    <section class="services-preview" id="servicos">
+    <section class="portfolio" id="projetos">
         <div class="container">
             <div class="section-header fade-in">
-                <span class="section-tag">O Que Resolvo</span>
-                <h2 class="section-title">O seu negócio tem um destes problemas?</h2>
+                <span class="section-tag">Projetos</span>
+                <h2 class="section-title">O que tenho em mãos</h2>
                 <p class="section-subtitle">
-                    Cada solução nasce de um problema real. Reconhece algum?
+                    Cada projeto tem endereço próprio, estado próprio e o seu próprio ritmo.
                 </p>
             </div>
-            <div class="services-links-grid">
-                <a href="chatbots-whatsapp.html" class="service-link-card fade-in">
-                    <i class="fas fa-phone-slash service-link-icon"></i>
-                    <h3>Ligações perdidas fora de horas</h3>
+            <div class="projects-grid fade-in">
+                <a class="project-card project-consultoria" href="consultoria.html">
+                    <div class="project-icon"><i class="fas fa-robot"></i></div>
+                    <h3>Consultoria de Automação e IA para PME</h3>
                     <p>
-                        O cliente liga depois das 18h e não há ninguém. No dia seguinte já escolheu outro.
-                        Resolvo isto com atendimento automático 24/7.
+                        Atendimento, agenda e processos automatizados para empresas portuguesas,
+                        com implementação em dias.
                     </p>
-                    <span class="service-link-btn">
-                        Ver Solução <i class="fas fa-arrow-right"></i>
-                    </span>
+                    <div class="project-tags">
+                        <span class="project-tag">Serviço</span>
+                        <span class="project-tag state">Ativo</span>
+                    </div>
+                    <span class="project-go">Ver a consultoria <i class="fas fa-arrow-right"></i></span>
                 </a>
-                <a href="agendamento-automatico.html" class="service-link-card fade-in">
-                    <i class="fas fa-calendar-xmark service-link-icon"></i>
-                    <h3>Agenda com buracos e faltas</h3>
+                <a class="project-card project-stonedgeworld" href="https://stonedgeworld.andrecarmo.pt">
+                    <div class="project-icon"><i class="fas fa-people-group"></i></div>
+                    <h3>projeto StonedgeWorld</h3>
                     <p>
-                        Clientes que não aparecem, horas desperdiçadas, recepcionista ao telefone
-                        em vez de atender. Resolvo com agendamento e lembretes automáticos.
+                        Solução comunitária de combate ao isolamento dos adultos 40+.
                     </p>
-                    <span class="service-link-btn">
-                        Ver Solução <i class="fas fa-arrow-right"></i>
-                    </span>
+                    <div class="project-tags">
+                        <span class="project-tag">Impacto social</span>
+                        <span class="project-tag state">Ativo</span>
+                    </div>
+                    <span class="project-go">Abrir o projeto <i class="fas fa-arrow-right"></i></span>
                 </a>
-                <a href="qualificacao-leads.html" class="service-link-card fade-in">
-                    <i class="fas fa-user-clock service-link-icon"></i>
-                    <h3>Leads que chegam e não convertem</h3>
+                <a class="project-card project-1pc" href="/1pc/">
+                    <div class="project-icon"><i class="fas fa-chart-line"></i></div>
+                    <h3>~1%</h3>
                     <p>
-                        Contactos que pedem informação e desaparecem. Tempo gasto em pessoas
-                        que nunca iam comprar. Resolvo com qualificação automática.
+                        Hábitos a partir da identidade, em português. Cada registo é um voto na
+                        pessoa que se quer ser.
                     </p>
-                    <span class="service-link-btn">
-                        Ver Solução <i class="fas fa-arrow-right"></i>
-                    </span>
+                    <div class="project-tags">
+                        <span class="project-tag">Projeto pessoal</span>
+                        <span class="project-tag state">Em uso</span>
+                    </div>
+                    <span class="project-go">Abrir a app <i class="fas fa-arrow-right"></i></span>
                 </a>
-                <a href="automacao-emails.html" class="service-link-card fade-in">
-                    <i class="fas fa-inbox service-link-icon"></i>
-                    <h3>Caixa de e-mail que nunca esvazia</h3>
+                <a class="project-card project-oficina" href="oficina.html">
+                    <div class="project-icon"><i class="fas fa-screwdriver-wrench"></i></div>
+                    <h3>Oficina</h3>
                     <p>
-                        Responder e-mails consome horas que deviam ser para o negócio.
-                        Resolvo com triagem automática, respostas e follow-ups programados.
+                        Apps pequenas, scripts e melhorias de software em equipamento que já tinha
+                        em casa. Código aberto e documentado.
                     </p>
-                    <span class="service-link-btn">
-                        Ver Solução <i class="fas fa-arrow-right"></i>
-                    </span>
-                </a>
-                <a href="integracao-sistemas.html" class="service-link-card fade-in">
-                    <i class="fas fa-link-slash service-link-icon"></i>
-                    <h3>Dados em sítios diferentes, sem ligar</h3>
-                    <p>
-                        Informação no Excel, outra no CRM, outra na fatura. Alguém faz
-                        copy-paste. Resolvo conectando os sistemas entre si.
-                    </p>
-                    <span class="service-link-btn">
-                        Ver Solução <i class="fas fa-arrow-right"></i>
-                    </span>
-                </a>
-                <a href="agentes-ia.html" class="service-link-card fade-in">
-                    <i class="fas fa-clock-rotate-left service-link-icon"></i>
-                    <h3>Tarefas repetitivas que roubam horas</h3>
-                    <p>
-                        Documentos para analisar, relatórios para preparar, decisões
-                        de rotina. Resolvo com assistentes que fazem esse trabalho por si.
-                    </p>
-                    <span class="service-link-btn">
-                        Ver Solução <i class="fas fa-arrow-right"></i>
-                    </span>
-                </a>
-            </div>
-        </div>
-	    </section>
-
-    <section class="services-preview" id="sectores">
-        <div class="container">
-            <div class="section-header fade-in">
-                <span class="section-tag">Por Sector</span>
-                <h2 class="section-title">Trabalho no Seu Sector</h2>
-                <p class="section-subtitle">
-                    Problemas diferentes, soluções à medida. Escolha o seu sector.
-                </p>
-            </div>
-            <div class="services-links-grid">
-                <a href="clinicas-dentarias.html" class="service-link-card fade-in">
-                    <i class="fas fa-tooth service-link-icon"></i>
-                    <h3>Clínicas e Saúde</h3>
-                    <p>
-                        Pacientes que ligam fora de horas e não conseguem marcar consulta.
-                    </p>
-                    <span class="service-link-btn">
-                        Ver Solução <i class="fas fa-arrow-right"></i>
-                    </span>
-                </a>
-                <a href="imobiliarias.html" class="service-link-card fade-in">
-                    <i class="fas fa-home service-link-icon"></i>
-                    <h3>Imobiliárias</h3>
-                    <p>
-                        Leads do Idealista que não recebem resposta a tempo.
-                    </p>
-                    <span class="service-link-btn">
-                        Ver Solução <i class="fas fa-arrow-right"></i>
-                    </span>
-                </a>
-                <a href="agentes-ia.html" class="service-link-card fade-in">
-                    <i class="fas fa-file-invoice service-link-icon"></i>
-                    <h3>Contabilistas e TOC</h3>
-                    <p>
-                        Faturas e documentos acumulados para lançar manualmente.
-                    </p>
-                    <span class="service-link-btn">
-                        Ver Solução <i class="fas fa-arrow-right"></i>
-                    </span>
-                </a>
-                <a href="agendamento-automatico.html" class="service-link-card fade-in">
-                    <i class="fas fa-spa service-link-icon"></i>
-                    <h3>Estética e Bem-Estar</h3>
-                    <p>
-                        Marcações por telefone que ocupam a recepcionista a manhã toda.
-                    </p>
-                    <span class="service-link-btn">
-                        Ver Solução <i class="fas fa-arrow-right"></i>
-                    </span>
-                </a>
-                <a href="agentes-ia.html" class="service-link-card fade-in">
-                    <i class="fas fa-scale-balanced service-link-icon"></i>
-                    <h3>Advocacia e Jurídico</h3>
-                    <p>
-                        Pesquisa jurídica, revisão de contratos e triagem de email a consumir dias de trabalho.
-                    </p>
-                    <span class="service-link-btn">
-                        Ver Solução <i class="fas fa-arrow-right"></i>
-                    </span>
-                </a>
-                <a href="chatbots-whatsapp.html" class="service-link-card fade-in">
-                    <i class="fas fa-store service-link-icon"></i>
-                    <h3>Comércio e Restauração</h3>
-                    <p>
-                        Clientes sem resposta fora do horário comercial.
-                    </p>
-                    <span class="service-link-btn">
-                        Ver Solução <i class="fas fa-arrow-right"></i>
-                    </span>
+                    <div class="project-tags">
+                        <span class="project-tag">Código aberto</span>
+                        <span class="project-tag state">Em curso</span>
+                    </div>
+                    <span class="project-go">Ver a oficina <i class="fas fa-arrow-right"></i></span>
                 </a>
             </div>
         </div>
     </section>
 
-    <section class="services-preview" id="como-construo">
-        <div class="container">
-            <div class="section-header fade-in">
-                <span class="section-tag">Como Construo</span>
-                <h2 class="section-title">Da Ideia ao Sistema em Produção</h2>
-                <p class="section-subtitle">
-                    A camada técnica por trás de cada solução.
-                </p>
-            </div>
-            <div class="services-links-grid">
-                <div class="service-link-card fade-in">
-                    <i class="fas fa-brain service-link-icon"></i>
-                    <h3>Agentes LLM</h3>
-                    <p>
-                        Claude API e Claude Agent SDK, OpenAI API, tool calling e structured outputs, MCP.
-                        Lógica conversacional em código (Python e TypeScript) onde os fluxos visuais chegam ao limite.
-                    </p>
-                </div>
-                <div class="service-link-card fade-in">
-                    <i class="fas fa-diagram-project service-link-icon"></i>
-                    <h3>Orquestração e Integração</h3>
-                    <p>
-                        n8n self-hosted, APIs REST, webhooks, WhatsApp Business API, Google Workspace e
-                        Microsoft 365, CRM e ERP dos clientes.
-                    </p>
-                </div>
-                <div class="service-link-card fade-in">
-                    <i class="fas fa-book-open service-link-icon"></i>
-                    <h3>Documentos e Conhecimento</h3>
-                    <p>
-                        RAG com embeddings e pesquisa híbrida em Supabase/pgvector, respostas com fontes e
-                        passagem a humano quando a confiança é baixa.
-                    </p>
-                </div>
-                <div class="service-link-card fade-in">
-                    <i class="fas fa-clipboard-check service-link-icon"></i>
-                    <h3>Qualidade</h3>
-                    <p>
-                        Suite de regressão por cenários (pytest) a cada alteração de prompt ou de modelo,
-                        validação contra a agenda real antes de o utilizador ver a resposta, caminhos de recurso definidos.
-                    </p>
-                </div>
-                <div class="service-link-card fade-in">
-                    <i class="fas fa-server service-link-icon"></i>
-                    <h3>Operação</h3>
-                    <p>
-                        Docker em VPS, plataformas geridas ou servidor do cliente, logging estruturado com
-                        controlo de tokens e custo por conversa.
-                    </p>
-                </div>
-                <div class="service-link-card fade-in">
-                    <i class="fas fa-flag-checkered service-link-icon"></i>
-                    <h3>Entrega</h3>
-                    <p>
-                        Levantamento com o dono do negócio, priorização por impacto, primeira versão normalmente
-                        em 48 horas, documentação e passagem.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="portfolio" id="portfolio">
-        <div class="container">
-            <div class="section-header fade-in">
-                <span class="section-tag">Portfólio</span>
-                <h2 class="section-title">Exemplos de Projetos</h2>
-                <p class="section-subtitle">
-                    Problemas típicos dos negócios com que trabalho e o que cada solução procura atingir.
-                </p>
-                <p class="portfolio-note"><i class="fas fa-circle-info"></i> Cenários ilustrativos: os valores são objetivos de projeto, não resultados medidos num cliente.</p>
-            </div>
-            <div class="portfolio-grid">
-                <div class="portfolio-item fade-in">
-                    <div class="portfolio-image">
-                        <i class="fas fa-tooth"></i>
-                    </div>
-                    <div class="portfolio-content">
-                        <span class="portfolio-tag">Saúde · cenário ilustrativo</span>
-                        <h3>Clínica Dentária Smile</h3>
-                        <p>
-                            <strong>O Problema:</strong> Pacientes a ligar para marcar consulta fora de horas, sem resposta, sem marcação.
-                            Implementação de atendimento automático via WhatsApp com agendamento e lembretes.
-                        </p>
-                        <div class="portfolio-stats">
-                            <div class="portfolio-stat">
-                                <span class="portfolio-stat-tag">Objetivo</span>
-                                <span class="portfolio-stat-value">70%</span>
-                                <span class="portfolio-stat-label">Menos Chamadas</span>
-                            </div>
-                            <div class="portfolio-stat">
-                                <span class="portfolio-stat-tag" aria-hidden="true">&nbsp;</span>
-                                <span class="portfolio-stat-value">48h</span>
-                                <span class="portfolio-stat-label">Tempo Implementação</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="portfolio-item fade-in">
-                    <div class="portfolio-image">
-                        <i class="fas fa-home"></i>
-                    </div>
-                    <div class="portfolio-content">
-                        <span class="portfolio-tag">Imobiliário · cenário ilustrativo</span>
-                        <h3>Imobiliária Casa Nova</h3>
-                        <p>
-                            <strong>O Problema:</strong> Leads do portal a chegar sem resposta a tempo: o cliente já tinha ido a outro.
-                            Sistema de qualificação automática e integração com gestão de propriedades.
-                        </p>
-                        <div class="portfolio-stats">
-                            <div class="portfolio-stat">
-                                <span class="portfolio-stat-tag">Objetivo</span>
-                                <span class="portfolio-stat-value">3x</span>
-                                <span class="portfolio-stat-label">Mais Leads Qualificados</span>
-                            </div>
-                            <div class="portfolio-stat">
-                                <span class="portfolio-stat-tag">Objetivo</span>
-                                <span class="portfolio-stat-value">5h</span>
-                                <span class="portfolio-stat-label">Poupadas por Dia</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="portfolio-item fade-in">
-                    <div class="portfolio-image">
-                        <i class="fas fa-spa"></i>
-                    </div>
-                    <div class="portfolio-content">
-                        <span class="portfolio-tag">Bem-Estar · cenário ilustrativo</span>
-                        <h3>Centro de Estética Belle</h3>
-                        <p>
-                            <strong>O Problema:</strong> Recepcionista ao telefone em vez de atender clientes presenciais. Agenda com buracos e faltas.
-                            Agendamento automático com confirmações e gestão de lista de espera.
-                        </p>
-                        <div class="portfolio-stats">
-                            <div class="portfolio-stat">
-                                <span class="portfolio-stat-tag">Objetivo</span>
-                                <span class="portfolio-stat-value">40%</span>
-                                <span class="portfolio-stat-label">Menos Faltas</span>
-                            </div>
-                            <div class="portfolio-stat">
-                                <span class="portfolio-stat-tag" aria-hidden="true">&nbsp;</span>
-                                <span class="portfolio-stat-value">24/7</span>
-                                <span class="portfolio-stat-label">Disponibilidade</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="portfolio-item fade-in">
-                    <div class="portfolio-image">
-                        <i class="fas fa-scale-balanced"></i>
-                    </div>
-                    <div class="portfolio-content">
-                        <span class="portfolio-tag">Jurídico · cenário ilustrativo</span>
-                        <h3>Escritório de Advogados</h3>
-                        <p><strong>Problema:</strong> Pesquisa jurídica, revisão de contratos e triagem de email a consumir dias de trabalho do advogado.</p>
-                        <p><strong>Solução:</strong> Assistente de pesquisa e redação à medida do escritório, que agrega códigos legais, analisa
-                            contratos e redige a partir de modelos estruturados. A última palavra é sempre do advogado.</p>
-                        <div class="portfolio-stats">
-                            <div class="portfolio-stat">
-                                <span class="portfolio-stat-tag">Objetivo</span>
-                                <span class="portfolio-stat-value">8h para 1h</span>
-                                <span class="portfolio-stat-label">Tempo por Tarefa</span>
-                            </div>
-                            <div class="portfolio-stat">
-                                <span class="portfolio-stat-tag" aria-hidden="true">&nbsp;</span>
-                                <span class="portfolio-stat-value">Python</span>
-                                <span class="portfolio-stat-label">À Medida</span>
-                            </div>
-                        </div>
-                        <p class="portfolio-item-note">Tarefa típica: 30 min assistidos pela IA e 30 min de revisão.</p>
-                    </div>
-                </div>
-                <div class="portfolio-item fade-in">
-                    <div class="portfolio-image">
-                        <i class="fas fa-magnifying-glass"></i>
-                    </div>
-                    <div class="portfolio-content">
-                        <span class="portfolio-tag">Conhecimento · cenário ilustrativo</span>
-                        <h3>Assistente Documentos</h3>
-                        <p><strong>Problema:</strong> Respostas técnicas e documentais a depender de quem sabe onde está a informação.</p>
-                        <p><strong>Solução:</strong> Assistente RAG sobre os documentos da empresa (Supabase/pgvector): responde com fontes e passa
-                            a um humano, com todo o contexto, quando a confiança é baixa.</p>
-                        <div class="portfolio-stats">
-                            <div class="portfolio-stat">
-                                <span class="portfolio-stat-tag">Objetivo</span>
-                                <span class="portfolio-stat-value"><i class="fas fa-check"></i></span>
-                                <span class="portfolio-stat-label">Respostas com Fontes</span>
-                            </div>
-                            <div class="portfolio-stat">
-                                <span class="portfolio-stat-tag" aria-hidden="true">&nbsp;</span>
-                                <span class="portfolio-stat-value"><i class="fas fa-check"></i></span>
-                                <span class="portfolio-stat-label">Passagem a Humano</span>
-                            </div>
-                        </div>
-                        <p class="portfolio-item-note" aria-hidden="true">&nbsp;<br>&nbsp;</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="process">
-        <div class="container">
-            <div class="section-header fade-in">
-                <span class="section-tag">Como Funciona</span>
-                <h2 class="section-title">Diagnóstico. Solução. Implementação.</h2>
-                <p class="section-subtitle">
-                    De ideia a implementação em poucos dias, sem complicações técnicas para si.
-                </p>
-            </div>
-            <div class="process-steps">
-                <div class="process-step fade-in">
-                    <div class="step-number">1</div>
-                    <h3>Ouvimos o Problema</h3>
-                    <p>Conversa de 20 minutos para perceber o que está a custar mais tempo e dinheiro ao seu negócio.</p>
-                </div>
-                <div class="process-step fade-in">
-                    <div class="step-number">2</div>
-                    <h3>Desenhamos a Solução</h3>
-                    <p>Proposta à medida do problema, não um produto genérico. Orçamento transparente e prazo definido.</p>
-                </div>
-                <div class="process-step fade-in">
-                    <div class="step-number">3</div>
-                    <h3>Implementamos em Dias</h3>
-                    <p>Desenvolvimento e configuração sem impacto na operação. Normalmente concluído em 24-48 horas.</p>
-                </div>
-                <div class="process-step fade-in">
-                    <div class="step-number">4</div>
-                    <h3>Ficamos Disponíveis</h3>
-                    <p>Formação incluída e suporte contínuo. Sem contratos longos: os resultados falam primeiro.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="equipas">
-        <div class="container">
-            <div class="section-header fade-in">
-                <span class="section-tag">Disponibilidade</span>
-                <h2 class="section-title">Trabalho com Equipas</h2>
-                <p class="section-subtitle">
-                    Além dos projetos para PME, estou disponível para funções de engenharia de IA e automação,
-                    remoto ou na área do Porto, como freelancer ou em contrato.
-                </p>
-            </div>
-            <div class="hero-cta">
-                <a href="cv/Andre_Carmo_CV.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-                    <i class="fas fa-file-arrow-down"></i> Descarregar CV (PDF)
-                </a>
-                <a href="https://www.linkedin.com/in/stonedge" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-                    <i class="fab fa-linkedin-in"></i> LinkedIn
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <section class="pricing" id="precos">
-        <div class="container">
-            <div class="section-header fade-in">
-                <span class="section-tag">Orçamento Personalizado</span>
-                <h2 class="section-title">Soluções à Medida do Seu Negócio</h2>
-                <p class="section-subtitle">
-                    Primeiro falamos. Depois percebo o problema. Só então há proposta, transparente e sem surpresas.
-                    Cada empresa tem necessidades únicas e o orçamento reflete isso.
-                </p>
-            </div>
-            <div class="fade-in" style="max-width: 760px; margin: 2.5rem auto 0; padding: 2rem; border: 1px solid var(--electric-blue); border-radius: 16px; background: var(--glass-bg); display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center; justify-content: space-between;">
-                <div style="flex: 1 1 320px;">
-                    <span class="section-tag" style="margin-bottom: .6rem;">Preço à vista</span>
-                    <h3 style="font-size: 1.4rem; margin: .4rem 0;">Presença digital em 48h</h3>
-                    <p style="color: var(--text-gray);">Página própria para negócios que vivem do Instagram, do Facebook e do telefone. Maquete privada sem custo antes de decidir.</p>
-                </div>
-                <div style="text-align: center;">
-                    <div style="color: var(--text-gray); font-size: .9rem;">desde</div>
-                    <div style="font-size: 2.6rem; font-weight: 800; line-height: 1.1;">290 €</div>
-                    <a href="presenca-digital.html" class="btn btn-secondary" style="margin-top: .8rem;">Ver como funciona</a>
-                </div>
-            </div>
-            <div class="fade-in" style="max-width: 760px; margin: 1.5rem auto 0; padding: 2rem; border: 1px solid var(--glass-border); border-radius: 16px; background: var(--glass-bg); display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center; justify-content: space-between;">
-                <div style="flex: 1 1 320px;">
-                    <span class="section-tag" style="margin-bottom: .6rem;">Para quem já faz anúncios</span>
-                    <h3 style="font-size: 1.4rem; margin: .4rem 0;">Lead em 60 segundos</h3>
-                    <p style="color: var(--text-gray);">Cada contacto que chega por anúncio ou formulário recebe resposta no WhatsApp em menos de um minuto, é qualificado e, se fizer sentido, sai com marcação.</p>
-                    <p style="color: var(--electric-blue); font-size: .9rem; margin-top: .6rem;">Preço de fundador até 22 de dezembro: arranque a 290 €, início em janeiro.</p>
-                </div>
-                <div style="text-align: center;">
-                    <div style="color: var(--text-gray); font-size: .9rem;">desde</div>
-                    <div style="font-size: 2.2rem; font-weight: 800; line-height: 1.1;">490 €</div>
-                    <div style="color: var(--text-gray); font-size: .9rem;">de arranque + 99 € por mês</div>
-                    <a href="qualificacao-leads.html" class="btn btn-secondary" style="margin-top: .8rem;">Ver como funciona</a>
-                </div>
-            </div>
-            <p class="fade-in" style="max-width: 760px; margin: 1rem auto 0; color: var(--text-gray); font-size: .85rem; text-align: center;">A mensalidade inclui alojamento, manutenção e ajustes. As taxas por mensagem cobradas pela Meta, quando existem, são faturadas ao custo.</p>
-            <div style="text-align: center; margin-top: 3rem;">
-                <p style="color: var(--text-gray); margin-bottom: 1.5rem;">Automação e agentes de IA: orçamento à medida, depois de uma conversa de 20 minutos.</p>
-                <a href="#contactos" class="btn btn-primary" style="font-size: 1.2rem; padding: 1.2rem 3rem;">
-                    <i class="fas fa-paper-plane"></i> Pedir Proposta Gratuita
-                </a>
-                <div style="margin-top: 3rem; display: flex; justify-content: center; gap: 3rem; flex-wrap: wrap; color: var(--text-gray);">
-                    <div style="text-align: center;">
-                        <i class="fas fa-check-circle" style="color: var(--electric-blue); font-size: 1.5rem; margin-bottom: 0.5rem;"></i>
-                        <p style="font-size: 0.9rem;">Proposta em 24h</p>
-                    </div>
-                    <div style="text-align: center;">
-                        <i class="fas fa-check-circle" style="color: var(--electric-blue); font-size: 1.5rem; margin-bottom: 0.5rem;"></i>
-                        <p style="font-size: 0.9rem;">Sem Obrigação de Avanço</p>
-                    </div>
-                    <div style="text-align: center;">
-                        <i class="fas fa-check-circle" style="color: var(--electric-blue); font-size: 1.5rem; margin-bottom: 0.5rem;"></i>
-                        <p style="font-size: 0.9rem;">Implementação 24-48h</p>
-                    </div>
-                    <div style="text-align: center;">
-                        <i class="fas fa-check-circle" style="color: var(--electric-blue); font-size: 1.5rem; margin-bottom: 0.5rem;"></i>
-                        <p style="font-size: 0.9rem;">Suporte Contínuo</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="contact" id="contactos">
+    <section class="contact" id="contacto">
         <div class="container">
             <div class="section-header fade-in">
                 <span class="section-tag">Contacto</span>
-                <h2 class="section-title">Vamos Conversar</h2>
-                <p class="section-subtitle">
-                    Tem um problema operacional que está a custar tempo ou clientes? Conte-me.
-                </p>
+                <h2 class="section-title">Falar comigo</h2>
             </div>
-            <div class="contact-grid">
-                <div class="contact-info fade-in">
-                    <h3>Fale Comigo Diretamente</h3>
-                    <p>
-                        Estou disponível para uma conversa de 20 minutos. Sem apresentações de vendas.
-                        Ouço o problema e digo honestamente se posso ajudar.
-                    </p>
-                    <div class="contact-methods">
-                        <div class="contact-method">
-                            <div class="contact-icon">
-                                <i class="fas fa-phone"></i>
-                            </div>
-                            <div class="contact-details">
-                                <h4>Telefone/WhatsApp</h4>
-                                <p>+351 912 405 722</p>
-                            </div>
-                        </div>
-                        <div class="contact-method">
-                            <div class="contact-icon">
-                                <i class="fas fa-envelope"></i>
-                            </div>
-                            <div class="contact-details">
-                                <h4>E-mail</h4>
-                                <p>geral@andrecarmo.pt</p>
-                            </div>
-                        </div>
-                        <div class="contact-method">
-                            <div class="contact-icon">
-                                <i class="fas fa-map-marker-alt"></i>
-                            </div>
-                            <div class="contact-details">
-                                <h4>Localização</h4>
-                                <p>Portugal</p>
-                            </div>
-                        </div>
-                        <div class="contact-method">
-                            <div class="contact-icon">
-                                <i class="fas fa-clock"></i>
-                            </div>
-                            <div class="contact-details">
-                                <h4>Disponibilidade</h4>
-                                <p>Seg-Sex: 9h às 18h | Resposta em 24h</p>
-                            </div>
-                        </div>
+            <div class="contact-simple fade-in">
+                <a class="contact-method" href="mailto:andre.carmo@gmail.com">
+                    <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                    <div class="contact-details">
+                        <h4>Email</h4>
+                        <p>andre.carmo@gmail.com</p>
                     </div>
-                </div>
-                <div class="contact-form fade-in">
-                    <form id="contactForm" action="https://formspree.io/f/xgoleojl " method="POST">
-                        <input type="hidden" name="_subject" value="Novo contacto via website: André Carmo">
-                        
-                        <div class="form-group">
-                            <label for="name">Nome Completo *</label>
-                            <input type="text" id="name" name="name" required placeholder="O seu nome">
-                        </div>
-
-                        <div class="form-group">
-                            <label for="email">E-mail *</label>
-                            <input type="email" id="email" name="email" required placeholder="seu@email.pt">
-                        </div>
-
-                        <div class="form-group">
-                            <label for="phone">Telefone</label>
-                            <input type="tel" id="phone" name="telefone" placeholder="+351 9XX XXX XXX">
-                        </div>
-
-                        <div class="form-group">
-                            <label for="company">Nome da Empresa</label>
-                            <input type="text" id="company" name="empresa" placeholder="Nome da sua empresa">
-                        </div>
-
-                        <div class="form-group">
-                            <label for="service">Serviço de Interesse *</label>
-                            <select id="service" name="servico" required>
-                                <option value="">Selecione uma opção</option>
-                                <option value="chatbot">Atendimento automático (WhatsApp)</option>
-                                <option value="agendamento">Gestão de agenda e marcações</option>
-                                <option value="leads">Captação e qualificação de clientes</option>
-                                <option value="email">Comunicação automática por e-mail</option>
-                                <option value="integracao">Integração de ferramentas / sistemas</option>
-                                <option value="conversa">Não sei bem, quero só conversar</option>
-                                <option value="outro">Outro</option>
-                            </select>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="message">Mensagem</label>
-                            <textarea id="message" name="mensagem" placeholder="Descreva brevemente o que precisa ou as suas dúvidas..."></textarea>
-                        </div>
-
-                        <input type="text" name="_gotcha" style="display:none">
-
-                        <button type="submit" class="btn btn-primary" style="width: 100%;" id="submitBtn">
-                            <i class="fas fa-paper-plane"></i> Enviar Mensagem
-                        </button>
-
-                        <div id="successMessage" style="display: none; margin-top: 2rem; padding: 2rem; background: rgba(0, 212, 255, 0.1); border: 1px solid var(--electric-blue); border-radius: 15px; text-align: center;">
-                            <i class="fas fa-check-circle" style="font-size: 3rem; color: var(--electric-blue); margin-bottom: 1rem;"></i>
-                            <h3 style="color: var(--electric-blue); margin-bottom: 0.5rem; font-size: 1.5rem;">Mensagem Enviada!</h3>
-                            <p style="color: var(--text-gray); margin-bottom: 1rem;">Obrigado pelo contacto. Responderei em breve, normalmente dentro de 24 horas.</p>
-                            <p style="color: var(--text-gray); font-size: 0.9rem;">Se precisar de algo urgente: <strong style="color: var(--electric-blue);">+351 912 405 722</strong></p>
-                        </div>
-
-                        <div id="errorMessage" style="display: none; margin-top: 2rem; padding: 1.5rem; background: rgba(255, 0, 0, 0.1); border: 1px solid #ff4444; border-radius: 10px; text-align: center;">
-                            <i class="fas fa-exclamation-circle" style="font-size: 2rem; color: #ff4444; margin-bottom: 0.5rem;"></i>
-                            <h3 style="color: #ff4444; margin-bottom: 0.5rem;">Erro ao Enviar</h3>
-                            <p style="color: var(--text-gray); font-size: 0.9rem;">Por favor, tente novamente ou contacte-me diretamente pelo telefone.</p>
-                        </div>
-
-                        <p style="margin-top: 1rem; font-size: 0.85rem; color: var(--text-gray); text-align: center;">
-                            <i class="fas fa-lock"></i> Os seus dados estão protegidos e nunca serão partilhados.
-                        </p>
-                    </form>
-                </div>
+                </a>
+                <a class="contact-method" href="https://www.linkedin.com/in/stonedge" target="_blank" rel="noopener noreferrer">
+                    <div class="contact-icon"><i class="fab fa-linkedin-in"></i></div>
+                    <div class="contact-details">
+                        <h4>LinkedIn</h4>
+                        <p>linkedin.com/in/stonedge</p>
+                    </div>
+                </a>
             </div>
+            <p class="contact-note fade-in">
+                Pedidos de automação para empresas seguem pelo
+                <a href="consultoria.html#contactos">contacto da consultoria</a>.
+            </p>
         </div>
     </section>
 
     <footer>
-        <div class="footer-content">
-            <div class="footer-brand">
-                <a href="index.html" class="logo">
-                    <i class="fas fa-robot"></i>
-                    André Carmo
-                </a>
-                <p>
-                    Engenheiro de IA e automação para PME em Portugal.
-                    30 anos em TI, agentes e integrações em produção desde 2025.
-                </p>
-                <div class="social-links">
-                    <a href="https://www.linkedin.com/in/stonedge" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                    <a href="https://wa.me/351912405722" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
-                    <a href="mailto:geral@andrecarmo.pt" aria-label="Email"><i class="fas fa-envelope"></i></a>
-                </div>
-            </div>
-            <div class="footer-links">
-                <h4>Links Rápidos</h4>
-                <ul>
-                    <li><a href="index.html#inicio">Início</a></li>
-                    <li><a href="index.html#sobre">Sobre</a></li>
-                    <li><a href="index.html#servicos">Clientes</a></li>
-                    <li><a href="presenca-digital.html">Sites em 48h</a></li>
-                    <li><a href="index.html#portfolio">Portfólio</a></li>
-                    <li><a href="index.html#precos">Preços</a></li>
-                </ul>
-            </div>
-            <div class="footer-links">
-                <h4>Soluções</h4>
-                <ul>
-                    <li><a href="chatbots-whatsapp.html">Chatbots WhatsApp</a></li>
-                    <li><a href="agendamento-automatico.html">Agendamento Automático</a></li>
-                    <li><a href="qualificacao-leads.html">Qualificação de Leads</a></li>
-                    <li><a href="automacao-emails.html">Automação de E-mails</a></li>
-                    <li><a href="integracao-sistemas.html">Integração de Sistemas</a></li>
-                    <li><a href="agentes-ia.html">Agentes de IA</a></li>
-                </ul>
-            </div>
-            <div class="footer-links">
-                <h4>Legal</h4>
-                <ul>
-                    <li><a href="politica-privacidade.html">Política de Privacidade</a></li>
-                    <li><a href="politica-privacidade.html#termos">Termos de Serviço</a></li>
-                    <li><a href="politica-privacidade.html#direitos">RGPD - Os Seus Direitos</a></li>
-                </ul>
-            </div>
-        </div>
         <div class="footer-bottom">
-            <p>&copy; 2026 André Carmo. Todos os direitos reservados. | NIF: 217 056 903</p>
+            <p>
+                &copy; 2026 André Carmo | NIF: 217 056 903 |
+                <a href="politica-privacidade.html">Política de Privacidade</a>
+            </p>
         </div>
     </footer>
 
@@ -1718,77 +1198,21 @@
                 e.preventDefault();
                 const target = document.querySelector(this.getAttribute('href'));
                 if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
                 }
             });
         });
 
         // Fade in animation on scroll
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        };
-
         const observer = new IntersectionObserver(function(entries) {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
                     entry.target.classList.add('visible');
                 }
             });
-        }, observerOptions);
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
 
-        document.querySelectorAll('.fade-in').forEach(el => {
-            observer.observe(el);
-        });
-
-        // AJAX Form Submission
-        document.getElementById('contactForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            
-            const form = this;
-            const submitBtn = document.getElementById('submitBtn');
-            const successMsg = document.getElementById('successMessage');
-            const errorMsg = document.getElementById('errorMessage');
-            
-            // Desativa o botão durante o envio
-            submitBtn.disabled = true;
-            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> A enviar...';
-            
-            // Prepara os dados
-            const formData = new FormData(form);
-            
-            // Envia via AJAX
-            fetch(form.action, {
-                method: 'POST',
-                body: formData,
-                headers: {
-                    'Accept': 'application/json'
-                }
-            })
-            .then(response => {
-                if (response.ok) {
-                    // Esconde o formulário e mostra sucesso
-                    form.querySelectorAll('.form-group, #submitBtn').forEach(el => {
-                        el.style.display = 'none';
-                    });
-                    successMsg.style.display = 'block';
-                    
-                    // Scroll para a mensagem
-                    successMsg.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                } else {
-                    throw new Error('Erro no servidor');
-                }
-            })
-            .catch(error => {
-                // Mostra erro
-                errorMsg.style.display = 'block';
-                submitBtn.disabled = false;
-                submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Tentar Novamente';
-            });
-        });
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
 
         // Mobile menu toggle
         document.querySelector('.mobile-menu').addEventListener('click', function() {
@@ -1807,5 +1231,4 @@
     </script>
     <script src="cookie-consent.js"></script>
 </body>
-
 </html>
