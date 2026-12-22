@@ -3,7 +3,7 @@
 (function () {
   'use strict';
 
-  const VERSAO = '0.2.0';
+  const VERSAO = '0.2.1';
   const CHAVE = 'umporcento.v1';
   const HORA_SAGRADA = 'Hora sagrada';
   const DIAS = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
@@ -47,21 +47,19 @@
   const votosDe = v => (v === true ? 1 : (typeof v === 'number' ? v : 0));
 
   /* ---------- estado ---------- */
+  // Hábitos de exemplo para quem abre a app pela primeira vez: a Hora sagrada e três hábitos neutros, os mesmos
+  // do script da folha (V3_HABITOS_INICIAIS). O início é o dia do primeiro arranque: ver base().
   const SEMENTES = [
-    { nome: HORA_SAGRADA, cor: CORES[0], ativo: true, soLeitura: true, identidade: '', doisMin: 'Ignição + capítulo do dia (20 min). Conta como feito.', intencao: 'Às 9:30, à mesa, abro o Plano na linha de hoje.', empilhar: 'Depois da água e da luz, ignição; depois da ignição, livro; depois do livro, bloco.', sinal: 'Livro aberto na página do dia e tablet carregado, desde a véspera.', tentacao: 'Depois do bloco, o vídeo longo de inspiração. Nunca antes.', tribo: '', ritual: 'A ignição: o mesmo gesto, 3 a 5 min, todos os dias.', friccao: 'Atalho da folha no ecrã inicial.', ambiente: 'Véspera às 23:00: alvo escrito, livro aberto, telemóvel fora do quarto.', decisivo: 'Sentar à mesa às 9:30 antes de abrir qualquer outra coisa.', automacao: 'Calendar 9:30, alarme 9:25, email de véspera 23:05, trigger das 8:05.', recompensa: 'O X na Sequência, dito em voz alta ao acabar.', registo: 'Vem do Form (minuto 55).', parceiro: '', alvo: 1, dias: 'todos', hora: '09:30', inicio: '2026-09-22', nota: 'Hábito-âncora. Registo pelo Form; aqui só se vê.' },
-    { nome: 'Em forma: corpo e mente', cor: CORES[4], ativo: true, identidade: 'Bom pai para o meu filho', doisMin: 'Calçar as sapatilhas e sair à rua 5 minutos (conta 1 vez).', intencao: '', empilhar: '', sinal: 'Sapatilhas junto à porta.', tentacao: '', tribo: '', ritual: '', friccao: '', ambiente: '', decisivo: '', automacao: '', recompensa: '', registo: 'Logo a seguir, marco a vez.', parceiro: '', alvo: 2, dias: 'todos', hora: '', inicio: '2026-10-09', nota: 'Na Atoms: "In shape mental and body", 2 vezes/dia.' },
-    { nome: 'Respeitar o meu tempo de descanso', cor: CORES[1], ativo: true, identidade: 'Mais paz, força e eficiência durante o dia', doisMin: 'Pousar o telemóvel fora do quarto.', intencao: 'Às 23:00, no quarto: telemóvel fora, luz baixa.', empilhar: 'Depois do email de véspera (23:05).', sinal: 'O email "Hora Sagrada · véspera" é o sinal.', tentacao: 'Depois de respeitar o descanso, posso ver o filme ou a série.', tribo: '', ritual: '', friccao: '', ambiente: 'Alvo de amanhã escrito, livro aberto na página certa.', decisivo: 'Ir para o quarto quando o email chega.', automacao: 'Email automático às 23:05.', recompensa: '', registo: 'Depois de pousar o telemóvel, marco.', parceiro: '', alvo: 1, dias: 'todos', hora: '23:00', inicio: '2026-10-09', nota: 'Na Atoms: "Respect my resting time".' },
-    { nome: 'Ver um filme ou série antes de dormir', cor: CORES[3], ativo: true, identidade: 'Feliz, a concluir o dia da melhor forma', doisMin: 'Um episódio curto ou 20 minutos de filme.', intencao: '', empilhar: 'Depois de "Respeitar o meu tempo de descanso".', sinal: '', tentacao: '', tribo: '', ritual: '', friccao: '', ambiente: '', decisivo: '', automacao: '', recompensa: 'É a recompensa do hábito anterior: só desbloqueia depois dele.', registo: 'Marco quando acabar o episódio.', parceiro: '', alvo: 1, dias: 'todos', hora: '', inicio: '2026-10-09', nota: 'Na Atoms: "See a movie or series before sleep", empilhado.' },
-    { nome: 'Arrumar a casa', cor: CORES[5], ativo: true, identidade: '', doisMin: 'Dois minutos: uma superfície ou uma divisão.', intencao: '', empilhar: '', sinal: '', tentacao: '', tribo: '', ritual: '', friccao: '', ambiente: '', decisivo: '', automacao: '', recompensa: '', registo: 'Marco quando pousar o pano.', parceiro: '', alvo: 1, dias: 'todos', hora: '', inicio: '2026-10-09', nota: 'Na Atoms: "Clean my house".' },
-    { nome: 'Contactar a Avó Carmo', cor: CORES[2], ativo: true, identidade: 'Uma pessoa ainda mais grata', doisMin: 'Uma mensagem ou uma chamada curta.', intencao: '', empilhar: '', sinal: '', tentacao: '', tribo: '', ritual: '', friccao: '', ambiente: '', decisivo: '', automacao: '', recompensa: '', registo: 'Marco ao desligar.', parceiro: '', alvo: 1, dias: 'todos', hora: '', inicio: '2026-10-09', nota: 'Na Atoms: "Contact my Avó Carmo", 6 dias seguidos até 9 out.' },
-    { nome: 'Louça na máquina', cor: CORES[7], ativo: true, identidade: 'Uma pessoa mais arrumada', doisMin: 'Pôr o que está no lava-loiça (conta 1 vez).', intencao: 'Depois do pequeno-almoço e depois do jantar, na cozinha.', empilhar: '', sinal: '', tentacao: '', tribo: '', ritual: '', friccao: '', ambiente: '', decisivo: '', automacao: '', recompensa: '', registo: 'Marco 1 ou 2.', parceiro: '', alvo: 2, dias: 'todos', hora: '', inicio: '2026-10-09', nota: 'Na Atoms: "Put the dishes of dish machine", 2 vezes/dia.' },
-    { nome: 'Ginásio', cor: CORES[6], ativo: true, identidade: '', doisMin: 'Calçar as sapatilhas e sair de casa.', intencao: '', empilhar: '', sinal: 'Saco do ginásio junto à porta, feito na véspera.', tentacao: '', tribo: '', ritual: '', friccao: '', ambiente: 'Saco preparado na véspera.', decisivo: '', automacao: 'A inscrição é o dispositivo de compromisso.', recompensa: '', registo: 'Depois do duche no ginásio, marco.', parceiro: '', alvo: 1, dias: 'Dom,Seg,Ter,Qua,Qui,Sex', hora: '', inicio: '2026-10-09', nota: 'Todos os dias exceto sábado (convívio). Substitui a caminhada.' }
+    { nome: HORA_SAGRADA, cor: CORES[0], ativo: true, soLeitura: true, identidade: 'uma pessoa que cumpre a hora que marcou consigo', doisMin: 'Ignição + leitura do dia (20 min). Conta como feito.', intencao: 'Às 9:30, à mesa, com o material do dia aberto.', empilhar: 'Depois da ignição, leitura; depois da leitura, bloco.', sinal: 'Material do dia em cima da mesa desde a véspera.', tentacao: '', tribo: '', ritual: 'A ignição: o mesmo gesto, 3 a 5 min, todos os dias.', friccao: 'Atalho da app no ecrã inicial.', ambiente: 'Véspera: alvo escrito e material aberto.', decisivo: 'Sentar à mesa às 9:30 antes de abrir qualquer outra coisa.', automacao: 'Alarme às 9:25.', recompensa: '', registo: 'Fica marcado ao escolher o Resultado no Scorecard.', parceiro: '', alvo: 1, dias: 'todos', hora: '09:30', inicio: '', nota: 'Hábito-âncora de exemplo: ajusta-o à tua rotina. Marca-se no Scorecard; aqui só se vê.' },
+    { nome: 'Beber água', cor: CORES[1], ativo: true, identidade: 'uma pessoa que cuida do corpo', doisMin: 'Um copo de água (conta 1 vez).', intencao: 'Ao acordar e a meio da tarde, na cozinha.', empilhar: '', sinal: 'Garrafa em cima da secretária.', tentacao: '', tribo: '', ritual: '', friccao: '', ambiente: '', decisivo: '', automacao: '', recompensa: '', registo: 'Logo a seguir, marco a vez.', parceiro: '', alvo: 2, dias: 'todos', hora: '', inicio: '', nota: 'Exemplo de hábito com contador (2 vezes por dia).' },
+    { nome: 'Caminhar', cor: CORES[2], ativo: true, identidade: 'uma pessoa ativa', doisMin: 'Sair de casa e andar 5 minutos.', intencao: 'Às 18:30, à saída do trabalho.', empilhar: '', sinal: 'Sapatilhas junto à porta.', tentacao: '', tribo: '', ritual: '', friccao: '', ambiente: '', decisivo: '', automacao: '', recompensa: '', registo: 'Marco ao chegar a casa.', parceiro: '', alvo: 1, dias: 'Seg,Qua,Sex', hora: '18:30', inicio: '', nota: 'Exemplo de hábito só em alguns dias da semana.' },
+    { nome: 'Ler antes de dormir', cor: CORES[3], ativo: true, identidade: 'uma pessoa que lê todos os dias', doisMin: 'Abrir o livro e ler um parágrafo.', intencao: 'Às 22:30, no sofá.', empilhar: '', sinal: 'Livro na mesa da sala.', tentacao: '', tribo: '', ritual: '', friccao: '', ambiente: '', decisivo: '', automacao: '', recompensa: '', registo: 'Marco ao fechar o livro.', parceiro: '', alvo: 1, dias: 'todos', hora: '22:30', inicio: '', nota: 'Exemplo de hábito diário com hora.' }
   ];
 
   const base = () => ({
     versao: 1,
-    perfil: { nome: 'André', identidade: '', inicioScorecard: '2026-10-12', lembreteNoite: '21:30', notificacoes: true },
-    habitos: JSON.parse(JSON.stringify(SEMENTES)),
+    perfil: { nome: '', identidade: '', inicioScorecard: hojeKey(), lembreteNoite: '21:30', notificacoes: true },
+    habitos: SEMENTES.map(h => Object.assign({}, h, { inicio: hojeKey() })),
     registos: {},
     minimos: {},
     pendentes: [],
@@ -71,12 +69,11 @@
       [2, '', 'Desligar o alarme', '', '', '', '', ''],
       [3, '', '', '', '', '', '', ''],
       [4, '09:25', 'Alarme "Hora sagrada"', 'Relógio', '', '', '', ''],
-      [5, '09:30', 'Água + luz', 'Sentar à mesa', '', '', '', ''],
-      [6, '09:30', 'Ignição (3 a 5 min, sempre o mesmo gesto)', 'Água + luz', '', '', '', ''],
-      [7, '09:35', 'Leitura: capítulo do dia', 'Fim da ignição', '', '', '', ''],
-      [8, '09:50', 'Bloco (30 min)', 'Direção escrita', '', '', '', ''],
-      [9, '10:20', 'Reflexão', 'Fim do bloco', '', '', '', ''],
-      [10, '10:25', 'Alvo de amanhã', 'Fim da reflexão', '', '', '', '']
+      [5, '09:30', 'Ignição (3 a 5 min, sempre o mesmo gesto)', 'Sentar à mesa', '', '', '', ''],
+      [6, '09:35', 'Leitura do dia', 'Fim da ignição', '', '', '', ''],
+      [7, '09:50', 'Bloco (30 min)', 'Direção escrita', '', '', '', ''],
+      [8, '10:20', 'Reflexão', 'Fim do bloco', '', '', '', ''],
+      [9, '10:25', 'Alvo de amanhã', 'Fim da reflexão', '', '', '', '']
     ],
     scorecardSujo: false,
     diario: {},

@@ -1,5 +1,5 @@
 /* ~1% · service worker: funciona sem rede. Sobe a versão a cada publicação (a app compara-a com a sua). */
-const CACHE = 'umporcento-0.2.0';
+const CACHE = 'umporcento-0.2.1';
 const FICHEIROS = ['./', './index.html', './styles.css', './app.js', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png'];
 
 self.addEventListener('install', e => {
