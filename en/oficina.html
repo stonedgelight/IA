@@ -1,0 +1,1638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workshop: What I Build When Nobody Asks | André Carmo</title>
+    <meta name="description" content="Side projects by André Carmo: small apps, scripts and software improvements on equipment he already had. Open source and documented.">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+
+        :root {
+            --primary-blue: #0066cc;
+            --dark-blue: #001a33;
+            --electric-blue: #00d4ff;
+            --neon-blue: #0080ff;
+            --deep-space: #000814;
+            --text-light: #e6f7ff;
+            --text-gray: #b3d9ff;
+            --glass-bg: rgba(0, 102, 204, 0.1);
+            --glass-border: rgba(0, 212, 255, 0.2);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--deep-space);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: var(--dark-blue); }
+        ::-webkit-scrollbar-thumb { background: var(--primary-blue); border-radius: 5px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--electric-blue); }
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(0, 8, 20, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--glass-border);
+            z-index: 1000;
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+        nav.scrolled {
+            background: rgba(0, 8, 20, 0.98);
+            box-shadow: 0 5px 30px rgba(0, 102, 204, 0.3);
+        }
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--electric-blue), var(--primary-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        .nav-links a {
+            color: var(--text-gray);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        .nav-links a:hover { color: var(--electric-blue); }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--electric-blue);
+            transition: width 0.3s ease;
+        }
+        .nav-links a:hover::after { width: 100%; }
+        .nav-dropdown { position: relative; }
+        .nav-dropdown-toggle {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            cursor: pointer;
+            background: none;
+            border: none;
+            font: inherit;
+        }
+        .nav-dropdown-toggle i {
+            font-size: 0.65rem;
+            transition: transform 0.3s ease;
+        }
+        .nav-dropdown:hover .nav-dropdown-toggle i,
+        .nav-dropdown:focus-within .nav-dropdown-toggle i { transform: rotate(180deg); }
+        .nav-dropdown-menu {
+            list-style: none;
+            position: absolute;
+            top: calc(100% + 1rem);
+            left: 50%;
+            transform: translateX(-50%) translateY(-8px);
+            background: rgba(0, 8, 20, 0.98);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 0.6rem;
+            min-width: 200px;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+            z-index: 10;
+        }
+        .nav-dropdown:hover .nav-dropdown-menu,
+        .nav-dropdown:focus-within .nav-dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+        .nav-dropdown-menu a {
+            display: block;
+            padding: 0.6rem 0.9rem;
+            border-radius: 8px;
+            white-space: nowrap;
+            color: var(--text-gray);
+        }
+        .nav-dropdown-menu a:hover { background: rgba(0, 212, 255, 0.08); color: var(--electric-blue); }
+        .nav-dropdown-menu a::after { display: none; }
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--electric-blue);
+        }
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: linear-gradient(135deg, var(--deep-space) 0%, var(--dark-blue) 50%, var(--deep-space) 100%);
+            overflow: hidden;
+            padding: 6rem 2rem 4rem;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('../images/hero-tech.jpg');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.3;
+            animation: pulse 8s ease-in-out infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 0.2; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(1.05); }
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            text-align: center;
+        }
+        .hero-badge {
+            display: inline-block;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            color: var(--electric-blue);
+            margin-bottom: 2rem;
+            backdrop-filter: blur(10px);
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #ffffff 0%, var(--electric-blue) 50%, var(--primary-blue) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero-subtitle {
+            font-size: 1.3rem;
+            color: var(--text-gray);
+            margin-bottom: 1rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .hero-tagline {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--electric-blue);
+            margin-bottom: 2.5rem;
+            letter-spacing: 0.02em;
+        }
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .btn {
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1rem;
+            cursor: pointer;
+            border: none;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-blue), var(--neon-blue));
+            color: white;
+            box-shadow: 0 10px 30px rgba(0, 102, 204, 0.4);
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0, 128, 255, 0.6);
+        }
+        .btn-secondary {
+            background: transparent;
+            color: var(--electric-blue);
+            border: 2px solid var(--electric-blue);
+        }
+        .btn-secondary:hover {
+            background: var(--electric-blue);
+            color: var(--deep-space);
+        }
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 4rem;
+            flex-wrap: wrap;
+        }
+        .stat { text-align: center; }
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--electric-blue);
+            display: block;
+        }
+        .stat-label {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+        }
+        section {
+            padding: 6rem 2rem;
+            position: relative;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        .section-tag {
+            color: var(--electric-blue);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+        .section-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #ffffff, var(--electric-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .section-subtitle {
+            color: var(--text-gray);
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+        }
+        .about {
+            background: linear-gradient(180deg, var(--deep-space) 0%, var(--dark-blue) 100%);
+        }
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: stretch;
+        }
+        .about-image { position: relative; }
+        .about-image img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 102, 204, 0.3);
+            border: 2px solid var(--glass-border);
+        }
+        .about-content h3 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--electric-blue);
+        }
+        .about-content p {
+            color: var(--text-gray);
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+        .experience-list {
+            list-style: none;
+            margin-top: 2rem;
+        }
+        .experience-list li {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            color: var(--text-light);
+        }
+        .experience-list i {
+            color: var(--electric-blue);
+            font-size: 1.2rem;
+        }
+        .services-preview {
+            background: var(--deep-space);
+            position: relative;
+        }
+        .services-preview::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('https://kimi-web-img.moonshot.cn/img/thumbs.dreamstime.com/0c28dc25fb2289c7ba659de341ddb878960b758d.jpg ');
+            background-size: cover;
+            opacity: 0.1;
+            background-attachment: fixed;
+        }
+        #sectores {
+            background: var(--dark-blue);
+        }
+        .services-links-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+        .service-link-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2.5rem;
+            transition: all 0.4s ease;
+            backdrop-filter: blur(10px);
+            text-align: center;
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .service-link-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 102, 204, 0.3);
+            border-color: var(--electric-blue);
+        }
+        .service-link-icon {
+            font-size: 3rem;
+            color: var(--electric-blue);
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+        .service-link-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-light);
+        }
+        .service-link-card p {
+            color: var(--text-gray);
+            margin-bottom: 1.5rem;
+        }
+        .service-link-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--electric-blue);
+            font-weight: 600;
+            transition: gap 0.3s ease;
+            margin-top: auto;
+        }
+        .service-link-card:hover .service-link-btn {
+            gap: 1rem;
+        }
+        .portfolio {
+            background: linear-gradient(180deg, var(--dark-blue) 0%, var(--deep-space) 100%);
+        }
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+        .portfolio-item {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            min-height: 880px;
+        }
+        .portfolio-item:hover {
+            transform: scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 102, 204, 0.4);
+        }
+        .portfolio-image {
+            height: 250px;
+            flex-shrink: 0;
+            background: linear-gradient(135deg, var(--primary-blue), var(--dark-blue));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: var(--electric-blue);
+            position: relative;
+            overflow: hidden;
+        }
+        .portfolio-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to top, var(--deep-space), transparent);
+        }
+        .portfolio-content { padding: 2rem; display: flex; flex-direction: column; flex: 1; }
+        .portfolio-tag {
+            display: inline-block;
+            align-self: flex-start;
+            background: var(--glass-bg);
+            color: var(--electric-blue);
+            padding: 0.3rem 1rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            margin-bottom: 1rem;
+            border: 1px solid var(--glass-border);
+        }
+        .portfolio-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-light);
+        }
+        .portfolio-content p {
+            color: var(--text-gray);
+            margin-bottom: 1.5rem;
+        }
+        .portfolio-stats {
+            display: flex;
+            justify-content: space-between;
+            gap: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--glass-border);
+            margin-top: auto;
+        }
+        .portfolio-stat { text-align: center; }
+        .portfolio-stat-tag {
+            display: block;
+            font-size: 0.65rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-gray);
+            margin-bottom: 0.2rem;
+        }
+        .portfolio-stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--electric-blue);
+            display: block;
+        }
+        .portfolio-stat-label {
+            font-size: 0.8rem;
+            color: var(--text-gray);
+        }
+        .portfolio-note {
+            display: inline-block;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 50px;
+            padding: 0.5rem 1.5rem;
+            margin-top: 1.5rem;
+            color: var(--electric-blue);
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        .portfolio-item-note {
+            font-size: 0.75rem;
+            color: var(--text-gray);
+            font-style: italic;
+            margin-top: 0.75rem;
+        }
+        .process { background: var(--dark-blue); }
+        .process-steps {
+            display: flex;
+            justify-content: space-between;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+        .process-step {
+            flex: 1;
+            min-width: 200px;
+            text-align: center;
+            position: relative;
+        }
+        .process-step:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            top: 40px;
+            right: -50%;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary-blue), transparent);
+        }
+        .step-number {
+            width: 80px;
+            height: 80px;
+            background: var(--glass-bg);
+            border: 2px solid var(--electric-blue);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--electric-blue);
+            margin: 0 auto 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+        .process-step h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-light);
+        }
+        .process-step p {
+            color: var(--text-gray);
+            font-size: 0.95rem;
+        }
+        .pricing {
+            background: var(--dark-blue);
+        }
+        #equipas {
+            background: var(--deep-space);
+        }
+        .contact {
+            background: var(--deep-space);
+            position: relative;
+        }
+        .contact::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('https://kimi-web-img.moonshot.cn/img/gd-hbimg.huaban.com/ef89a69a06971ff7fdd81179be1b3c8bddcf73d7 ');
+            background-size: cover;
+            opacity: 0.1;
+        }
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            position: relative;
+            z-index: 1;
+        }
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+        }
+        .contact-info h3 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--electric-blue);
+        }
+        .contact-info > p {
+            color: var(--text-gray);
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+        .contact-methods {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        .contact-method {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.5rem;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            transition: all 0.3s ease;
+        }
+        .contact-method:hover {
+            border-color: var(--electric-blue);
+            transform: translateX(10px);
+        }
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--primary-blue);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.3rem;
+        }
+        .contact-details h4 {
+            color: var(--text-light);
+            margin-bottom: 0.3rem;
+        }
+        .contact-details p {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+        }
+        .contact-form {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 3rem;
+            backdrop-filter: blur(10px);
+        }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(0, 26, 51, 0.5);
+            border: 1px solid var(--glass-border);
+            border-radius: 10px;
+            color: var(--text-light);
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--electric-blue);
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.2);
+        }
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        footer {
+            background: var(--dark-blue);
+            border-top: 1px solid var(--glass-border);
+            padding: 3rem 2rem 2rem;
+        }
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+        .footer-brand p {
+            color: var(--text-gray);
+            margin-top: 1rem;
+            line-height: 1.8;
+        }
+        .footer-links h4 {
+            color: var(--electric-blue);
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+        .footer-links ul { list-style: none; }
+        .footer-links li { margin-bottom: 0.8rem; }
+        .footer-links a {
+            color: var(--text-gray);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        .footer-links a:hover { color: var(--electric-blue); }
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid var(--glass-border);
+            color: var(--text-gray);
+            font-size: 0.9rem;
+        }
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--electric-blue);
+            transition: all 0.3s ease;
+        }
+        .social-links a:hover {
+            background: var(--electric-blue);
+            color: var(--deep-space);
+            transform: translateY(-3px);
+        }
+        @media (max-width: 968px) {
+            .nav-links { display: none; }
+            .mobile-menu { display: block; }
+            .about-grid, .contact-grid { grid-template-columns: 1fr; }
+            .process-step:not(:last-child)::after { display: none; }
+            .process-steps { flex-direction: column; }
+            .footer-content { grid-template-columns: 1fr 1fr; }
+            .services-links-grid { grid-template-columns: repeat(2, 1fr); }
+            .nav-dropdown-menu {
+                position: static;
+                opacity: 1;
+                visibility: visible;
+                transform: none;
+                background: transparent;
+                border: none;
+                box-shadow: none;
+                padding: 0.25rem 0 0 1.25rem;
+                min-width: 0;
+            }
+            .nav-dropdown-toggle i { display: none; }
+        }
+        @media (max-width: 640px) {
+            .services-links-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 576px) {
+            .hero-stats {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .social-links { justify-content: center; }
+            .contact-form { padding: 2rem 1.5rem; }
+        }
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        #successMessage, #errorMessage { display: none; }
+            /* ===== Seletor de idioma / Language switcher ===== */
+        .lang-switch {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            margin-left: 3rem;
+            flex: 0 0 auto;
+        }
+        .lang-switch-label {
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--text-gray, #b3d9ff);
+            white-space: nowrap;
+            line-height: 1;
+        }
+        .lang-flag {
+            width: 30px;
+            height: 30px;
+            min-width: 30px;
+            border-radius: 50%;
+            overflow: hidden;
+            display: block;
+            border: 1px solid var(--glass-border, rgba(0, 212, 255, 0.35));
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .lang-flag:hover { transform: scale(1.12); box-shadow: 0 0 14px rgba(0, 212, 255, 0.55); }
+        .lang-flag .flag-on, .lang-flag .flag-off { display: block; width: 100%; height: 100%; }
+        .lang-flag .flag-off { display: none; }
+        .lang-flag:hover .flag-on { display: none; }
+        .lang-flag:hover .flag-off { display: block; }
+        .lang-flag svg { display: block; width: 100%; height: 100%; }
+        .nav-container .nav-links { margin-left: auto; }
+        @media (max-width: 1180px) { .lang-switch-label { display: none; } }
+        @media (max-width: 1080px) { .nav-container .nav-links { gap: 1.4rem; } }
+        @media (max-width: 968px) {
+            .lang-switch { margin-left: auto; }
+            .lang-switch-label { display: inline; }
+            .mobile-menu { margin-left: 1.25rem; }
+        }
+        @media (max-width: 560px) { .lang-switch-label { display: none; } }
+
+        /* ===== Projetos do hub ===== */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+            gap: 2rem;
+        }
+        @media (min-width: 1000px) { .projects-grid { grid-template-columns: repeat(2, 1fr); } }
+        .project-card {
+            --project-accent: var(--electric-blue);
+            display: flex;
+            flex-direction: column;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-top: 3px solid var(--project-accent);
+            border-radius: 20px;
+            padding: 2rem;
+            text-decoration: none;
+            color: inherit;
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .project-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--project-accent);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+        }
+        .project-card:focus-visible {
+            outline: 2px solid var(--project-accent);
+            outline-offset: 3px;
+        }
+        .project-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            color: var(--deep-space);
+            background: var(--project-accent);
+            margin-bottom: 1.5rem;
+        }
+        .project-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.75rem;
+            color: var(--text-light);
+        }
+        .project-card > p {
+            color: var(--text-gray);
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .project-tag {
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 0.3rem 0.85rem;
+            border-radius: 50px;
+            border: 1px solid var(--project-accent);
+            color: var(--project-accent);
+        }
+        .project-tag.state {
+            background: var(--project-accent);
+            color: var(--deep-space);
+        }
+        .project-go {
+            margin-top: auto;
+            color: var(--project-accent);
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .project-go i { transition: transform 0.3s ease; }
+        .project-card:hover .project-go i { transform: translateX(5px); }
+        .project-consultoria { --project-accent: #00d4ff; }
+        .project-stonedgeworld { --project-accent: #2563eb; }
+        .project-1pc { --project-accent: #e8a33d; }
+        .project-oficina { --project-accent: #34d399; }
+        .about-text { max-width: 820px; margin: 0 auto; }
+        .about-text p { color: var(--text-gray); font-size: 1.05rem; margin-bottom: 1.25rem; }
+        .contact-simple {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            justify-content: center;
+            margin-bottom: 2.5rem;
+        }
+        .contact-simple .contact-method { min-width: 280px; text-decoration: none; }
+        .contact-simple .contact-method:hover { border-color: var(--electric-blue); transform: translateY(-3px); }
+        .contact-note {
+            text-align: center;
+            color: var(--text-gray);
+            font-size: 0.95rem;
+        }
+        .contact-note a { color: var(--electric-blue); }
+        @media (prefers-reduced-motion: reduce) {
+            .project-card, .project-go i, .contact-simple .contact-method { transition: none; }
+            .project-card:hover, .contact-simple .contact-method:hover { transform: none; }
+        }
+    </style>
+    <style>
+        /* ===== Oficina: só o que o site não tem ===== */
+        .oficina-hero { min-height: 0; padding: 9rem 2rem 4rem; }
+        .oficina-hero h1 { font-size: clamp(2rem, 4.5vw, 3.2rem); }
+        .oficina-hero .hero-subtitle { font-size: 1.1rem; max-width: 780px; }
+        .oficina-hero .hero-stats { margin-top: 2.5rem; }
+        .oficina-atalhos {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            justify-content: center;
+            margin-top: 2.5rem;
+        }
+        .oficina-atalhos a {
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 0.45rem 1.1rem;
+            border-radius: 50px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            color: var(--text-gray);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        .oficina-atalhos a:hover,
+        .oficina-atalhos a:focus-visible { border-color: var(--electric-blue); color: var(--electric-blue); }
+        .oficina-grupo { padding: 4rem 2rem; scroll-margin-top: 4.5rem; }
+        .oficina-grupo .section-header { margin-bottom: 2.5rem; }
+        .oficina-grupo .section-subtitle { max-width: 720px; }
+        @media (min-width: 1000px) { .oficina-grupo .projects-grid { grid-template-columns: repeat(3, 1fr); } }
+        /* Cartões equilibrados: o texto em cima; etiquetas, tecnologia e botão encostados em baixo. */
+        .oficina-grupo .project-card .project-tags { margin-top: auto; }
+        .oficina-grupo .project-card .project-go { margin-top: 0; }
+        .oficina-grupo .project-card { overflow-wrap: anywhere; }
+        .project-card > p.project-frase {
+            font-size: 0.88rem;
+            opacity: 0.75;
+            margin-top: -0.6rem;
+        }
+        .project-meta {
+            font-size: 0.82rem;
+            color: var(--text-gray);
+            opacity: 0.85;
+            margin-bottom: 1.5rem;
+        }
+        .oficina-aviso {
+            max-width: 780px;
+            margin: 2rem auto 0;
+            padding: 0.8rem 1rem;
+            border: 1px dashed var(--glass-border);
+            border-radius: 12px;
+            color: var(--text-gray);
+            font-size: 0.85rem;
+        }
+        @media (max-width: 576px) {
+            .oficina-hero { padding: 7rem 1.25rem 3rem; }
+            .oficina-hero .hero-stats { flex-direction: row; gap: 1.25rem; }
+            .oficina-hero .stat { flex: 1 1 0; }
+            .oficina-hero .stat-number { font-size: 2rem; }
+            .oficina-hero .stat-label { font-size: 0.8rem; }
+            .oficina-grupo { padding: 3rem 1.25rem; }
+        }
+        @media (prefers-reduced-motion: reduce) { .oficina-atalhos a { transition: none; } }
+    </style>
+    <link rel="canonical" href="https://andrecarmo.pt/en/oficina.html">
+    <link rel="alternate" hreflang="pt-PT" href="https://andrecarmo.pt/oficina.html">
+    <link rel="alternate" hreflang="en" href="https://andrecarmo.pt/en/oficina.html">
+    <link rel="alternate" hreflang="x-default" href="https://andrecarmo.pt/oficina.html">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="André Carmo">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Workshop: What I Build When Nobody Asks | André Carmo">
+    <meta property="og:description" content="Side projects by André Carmo: small apps, scripts and software improvements on equipment he already had. Open source and documented.">
+    <meta property="og:url" content="https://andrecarmo.pt/en/oficina.html">
+    <meta property="og:site_name" content="André Carmo">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Workshop: What I Build When Nobody Asks | André Carmo">
+    <meta name="twitter:description" content="Side projects by André Carmo: small apps, scripts and software improvements on equipment he already had. Open source and documented.">
+</head>
+<body>
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-lightbulb"></i>
+                André Carmo
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html#inicio">Home</a></li>
+                <li><a href="index.html#sobre">About</a></li>
+                <li><a href="index.html#projetos">Projects</a></li>
+                <li><a href="oficina.html" aria-current="page" style="color: var(--electric-blue);">Workshop</a></li>
+                <li><a href="index.html#contacto">Contact</a></li>
+            </ul>
+            <div class="lang-switch">
+                <span class="lang-switch-label">Select language</span>
+                <a href="../oficina.html" class="lang-flag" hreflang="pt-PT" title="Ver esta página em português" aria-label="Ver esta página em português">
+                    <span class="flag-on"><svg viewBox="0 0 60 60" aria-hidden="true"><rect width="60" height="60" fill="#012169"/><path d="M0 0 60 60M60 0 0 60" stroke="#FFFFFF" stroke-width="12"/><path d="M0 0 60 60M60 0 0 60" stroke="#C8102E" stroke-width="6"/><path d="M30 0V60M0 30H60" stroke="#FFFFFF" stroke-width="20"/><path d="M30 0V60M0 30H60" stroke="#C8102E" stroke-width="12"/></svg></span>
+                    <span class="flag-off"><svg viewBox="0 0 60 60" aria-hidden="true"><rect width="60" height="60" fill="#DA291C"/><rect width="24" height="60" fill="#046A38"/><circle cx="24" cy="30" r="11" fill="#FFE900" stroke="#046A38" stroke-width="1.5"/><circle cx="24" cy="30" r="6.5" fill="#DA291C" stroke="#FFFFFF" stroke-width="1.5"/></svg></span>
+                </a>
+            </div>
+            <div class="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero oficina-hero" id="inicio">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fas fa-screwdriver-wrench"></i> Workshop
+            </div>
+            <h1>Workshop: What I Build When Nobody Asks</h1>
+            <p class="hero-subtitle">
+                Small apps, scripts and software improvements on equipment I already had at home: a projector, a TV, a 2014 laptop, a router, a phone acting as a modem. Each project started from a concrete problem, has its code on GitHub and a README that says what worked and what did not. Most of the code and the READMEs are in Portuguese; several READMEs open with a summary in English.
+            </p>
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-number">22</span>
+                    <span class="stat-label">Documented Projects</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">6</span>
+                    <span class="stat-label">Areas</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">7</span>
+                    <span class="stat-label">Home Devices</span>
+                </div>
+            </div>
+            <div class="oficina-atalhos">
+                <a href="#rede">Network and Phone</a>
+                <a href="#ecras">Screens and Media</a>
+                <a href="#servidor">Home Server and Data</a>
+                <a href="#antigos">Old Devices, New Life</a>
+                <a href="#ia">AI Tools</a>
+                <a href="#pessoais">Personal Projects</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="about oficina-grupo" id="rede">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-tag">6 Projects</span>
+                <h2 class="section-title">Network and Phone</h2>
+                <p class="section-subtitle">
+                    A home with no fibre broadband, with a phone acting as the modem. What had to be built for that to work every day.
+                </p>
+            </div>
+            <div class="projects-grid fade-in">
+                <a class="project-card" style="--project-accent: #00d4ff;" href="oficina-gestor-wifi.html">
+                    <div class="project-icon"><i class="fas fa-wifi"></i></div>
+                    <h3>Gestor Wi-Fi</h3>
+                    <p>
+                        Windows clung to a network with no internet and I switched Wi-Fi by hand several times a day.
+                    </p>
+                    <p class="project-frase">
+                        A Windows service that connects on its own to the best Wi-Fi network by priority and gets through captive portals unattended.
+                    </p>
+                    <div class="project-tags">
+                        <span class="project-tag">Windows App</span>
+                        <span class="project-tag state">In Use</span>
+                    </div>
+                    <div class="project-meta">C#, .NET Framework, WLAN API</div>
+                    <span class="project-go">View Project <i class="fas fa-arrow-right"></i></span>
+                </a>
+                <a class="project-card" style="--project-accent: #00d4ff;" href="oficina-sync-stonedge.html">
+                    <div class="project-icon"><i class="fas fa-bell"></i></div>
+                    <h3>Sync_Stonedge</h3>
+                    <p>
+                        I wanted my phone&#x27;s alerts on the PC with no Microsoft account, no cloud and no closed-source app.
+                    </p>
+                    <p class="project-frase">
+                        Android phone notifications on a Windows or Linux PC, over the local network, encrypted and with no cloud.
+                    </p>
+                    <div class="project-tags">
+                        <span class="project-tag">Android and PC App</span>
+                        <span class="project-tag state">In Use</span>
+                    </div>
+                    <div class="project-meta">Python, Android</div>
+                    <span class="project-go">View Project <i class="fas fa-arrow-right"></i></span>
+                </a>
+                <a class="project-card" style="--project-accent: #00d4ff;" href="oficina-stonedgelink.html">
+                    <div class="project-icon"><i class="fas fa-gauge-high"></i></div>
+                    <h3>StonedgeLink</h3>
+                    <p>
+                        Tens of GB went through the hotspot overnight and nothing on the phone showed it.
+                    </p>
+                    <p class="project-frase">
+                        A mobile data and hotspot meter for Android that reads the system&#x27;s own counters, no root needed.
+                    </p>
+                    <div class="project-tags">
+                        <span class="project-tag">Android App</span>
+                        <span class="project-tag state">Prototype</span>
+                    </div>
+                    <div class="project-meta">Java, no Gradle</div>
+                    <span class="project-go">View Project <i class="fas fa-arrow-right"></i></span>
+                </a>
+                <a class="project-card" style="--project-accent: #00d4ff;" href="oficina-android-hotspot-toolkit.html">
+                    <div class="project-icon"><i class="fas fa-mobile-screen"></i></div>
+                    <h3>A Phone as the Home Modem</h3>
+                    <p>
+                        The battery went from 100% to 10% in ten hours and tens of GB left through the hotspot without my knowing where to.
+                    </p>
+                    <p class="project-frase">
+                        Living on a 5G hotspot alone: traffic logging, ADB without a cable, USB-C port diagnostics and what was learnt along the way.
+                    </p>
+                    <div class="project-tags">
+                        <span class="project-tag">Scripts and Guides</span>
+                        <span class="project-tag state">In Use</span>
+                    </div>
+                    <div class="project-meta">PowerShell, ADB, Termux · Redmi Note 11 Pro 5G</div>
+                    <span class="project-go">View Project <i class="fas fa-arrow-right"></i></span>
+                </a>
+                <a class="project-card" style="--project-accent: #00d4ff;" href="oficina-rede-casa-hotspot.html">
+                    <div class="project-icon"><i class="fas fa-network-wired"></i></div>
+                    <h3>A Home Network Built on a Hotspot</h3>
+                    <p>
+                        The phone&#x27;s hotspot covered the house poorly and left the devices on a separate network.
+                    </p>
+                    <p class="project-frase">
+                        Cheap repurposed routers (a TP-Link in WDS, a Xiaomi 4A with OpenWrt) that serve the house from a phone&#x27;s hotspot.
+                    </p>
+                    <div class="project-tags">
+                        <span class="project-tag">Hardware Guide</span>
+                        <span class="project-tag state">Partial</span>
+                    </div>
+                    <div class="project-meta">OpenWrt · Xiaomi Mi Router 4A and TP-Link WR841N</div>
+                    <span class="project-go">View Project <i class="fas fa-arrow-right"></i></span>
+                </a>
+                <a class="project-card" style="--project-accent: #00d4ff;" href="oficina-netwidget.html">
+                    <div class="project-icon"><i class="fas fa-chart-simple"></i></div>
+                    <h3>NetWidget</h3>
+                    <p>
+                        With the PC on the phone&#x27;s hotspot, I could not tell where the bottleneck was: Wi-Fi, PC, phone or mobile network.
+                    </p>
+                    <p class="project-frase">
+                        A floating throughput widget for Ubuntu, with diagnostics for a PC connected to an Android phone&#x27;s hotspot.
+                    </p>
+                    <div class="project-tags">
+                        <span class="project-tag">Linux Tool</span>
+                        <span class="project-tag state">Published</span>
+                    </div>
+                    <div class="project-meta">Python, GTK, ADB</div>
+                    <span class="project-go">View Project <i class="fas fa-arrow-right"></i></span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="portfolio oficina-grupo" id="ecras">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-tag">6 Projects</span>
+                <h2 class="section-title">Screens and Media</h2>
+                <p class="section-subtitle">
+                    Projector, TV, and video and audio files: tuning what the manufacturer left half done and automating what used to be done by hand.
+                </p>
+            </div>
+            <div class="projects-grid fade-in">
+                <a class="project-card" style="--project-accent: #a78bfa;" href="oficina-rockchip-projector-tweaks.html">
+                    <div class="project-icon"><i class="fas fa-palette"></i></div>
+                    <h3>Proper Colour on a Cheap Android Projector</h3>
+                    <p>
+                        Dark films were impossible to watch on a cheap projector, and the firmware had no picture menu.
+                    </p>
+                    <p class="project-frase">
+                        System-level gamma, brightness and saturation on a Rockchip projector, tuned with the remote control over the film.
+                    </p>
+                    <div class="project-tags">
+                        <span class="project-tag">Hardware and Android App</span>
+                        <span class="project-tag state">In Use</span>
+                    </div>
+                    <div class="project-meta">C, Java, DRM/KMS · RK3326 Android Projector</div>
+                    <span class="project-go">View Project <i class="fas fa-arrow-right"></i></span>
+                </a>
+                <a class="project-card" style="--project-accent: #a78bfa;" href="oficina-ytaudio.html">
+                    <div class="project-icon"><i class="fas fa-music"></i></div>
+                    <h3>YTAudio</h3>
+                    <p>
+                        I copied 575 songs to a USB stick for the car and the radio played only one: the rest were in a format it ignores.
+                    </p>
+                    <p class="project-frase">
+                        From YouTube or from disk to audio, video or text: yt-dlp, ffmpeg and Whisper in one simple window, on Windows and Linux.
+                    </p>
+                    <div class="project-tags">
+                        <span class="project-tag">Python Tool</span>
+                        <span class="project-tag state">In Use</span>
+                    </div>
+                    <div class="project-meta">Python, yt-dlp, Whisper</div>
+                    <span class="project-go">View Project <i class="fas fa-arrow-right"></i></span>
+                </a>
+                <a class="project-card" style="--project-accent: #a78bfa;" href="oficina-legendas-pt.html">
+                    <div class="project-icon"><i class="fas fa-closed-captioning"></i></div>
+                    <h3>LegendasPT</h3>
+                    <p>
+                        The European Portuguese subtitle existed, but it had been made for another version of the video and was out of sync.
+                    </p>
+                    <p class="project-frase">
+                        European Portuguese subtitles for a whole folder: it searches, confirms the language from the text and fixes the timing.
+                    </p>
+                    <div class="project-tags">
+                        <span class="project-tag">Python Tool</span>
+                        <span class="project-tag state">In Use</span>
+                    </div>
+                    <div class="project-meta">Python, NumPy, FFmpeg</div>
+                    <span class="project-go">View Project <i class="fas fa-arrow-right"></i></span>
+                </a>
+                <a class="project-card" style="--project-accent: #a78bfa;" href="oficina-smarttube-sync.html">
+                    <div class="project-icon"><i class="fas fa-tv"></i></div>
+                    <h3>The Same Video on Every Screen in the House</h3>
+                    <p>
+                        Starting the same video by hand on the TV, the projector and the phone does not work: each device starts seconds apart.
+                    </p>
+                    <p class="project-frase">
+                        Scripts that sync the same video on TV, projector, phone and Chromecast over ADB: they measure the clocks and schedule play on each device.
+                    </p>
+                    <div class="project-tags">
+                        <span class="project-tag">Scripts</span>
+                        <span class="project-tag state">Prototype</span>
+                    </div>
+                    <div class="project-meta">PowerShell, ADB</div>
+                    <span class="project-go">View Project <i class="fas fa-arrow-right"></i></span>
+                </a>
+                <a class="project-card" style="--project-accent: #a78bfa;" href="oficina-leitor-infantil.html">
+                    <div class="project-icon"><i class="fas fa-child-reaching"></i></div>
+                    <h3>A Video Player for a Small Child</h3>
+                    <p>
+                        I wanted my son, who cannot read yet, to choose his own videos by himself, with no adverts and no Internet.
+                    </p>
+                    <p class="project-frase">
+                        An offline Android app where the child picks a cartoon by its picture and sends it to the projector, with no adverts and no Internet.
+                    </p>
+                    <div class="project-tags">
+                        <span class="project-tag">Android App</span>
+                        <span class="project-tag state">In Use</span>
+                    </div>
+                    <div class="project-meta">Java, libVLC</div>
+                    <span class="project-go">View Project <i class="fas fa-arrow-right"></i></span>
+                </a>
+                <a class="project-card" style="--project-accent: #a78bfa;" href="oficina-tv.html">
+                    <div class="project-icon"><i class="fas fa-power-off"></i></div>
+                    <h3>The TV That Turned Itself On</h3>
+                    <p>
+                        The television switched off and came back on by itself during the night, with nobody touching the remote.
+                    </p>
+                    <p class="project-frase">
+                        ADB diagnosis of a Mi TV: Wake on WLAN, an orphaned screensaver and slow video start-up, with every change reversible.
+                    </p>
+                    <div class="project-tags">
+                        <span class="project-tag">Guide and Scripts</span>
+                        <span class="project-tag state">Completed</span>
+                    </div>
+                    <div class="project-meta">PowerShell, ADB · Xiaomi Mi TV</div>
+                    <span class="project-go">View Project <i class="fas fa-arrow-right"></i></span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="about oficina-grupo" id="servidor">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-tag">3 Projects</span>
+                <h2 class="section-title">Home Server and Data</h2>
+                <p class="section-subtitle">
+                    Family photos out of the cloud, on an old laptop, and the tools that came about when the disks started to fail.
+                </p>
+            </div>
+            <div class="projects-grid fade-in">
+                <a class="project-card" style="--project-accent: #34d399;" href="oficina-pxe-autoinstall-windows.html">
+                    <div class="project-icon"><i class="fas fa-server"></i></div>
+                    <h3>A Home Server Installed with Just a Network Cable</h3>
+                    <p>
+                        The Ubuntu installer failed from an SD card and two USB disks, and all I had left was a Windows PC and a network cable.
+                    </p>
+                    <p class="project-frase">
+                        A PXE server in Python, running on Windows, installed Ubuntu on a 2014 Lenovo after a memory card and two USB disks had failed.
+                    </p>
+                    <div class="project-tags">
+                        <span class="project-tag">Python Tool</span>
+                        <span class="project-tag state">In Use</span>
+                    </div>
+                    <div class="project-meta">Python, DHCP, TFTP, Autoinstall · Lenovo B50-30</div>
+                    <span class="project-go">View Project <i class="fas fa-arrow-right"></i></span>
+                </a>
+                <a class="project-card" style="--project-accent: #34d399;" href="oficina-immich-caseiro.html">
+                    <div class="project-icon"><i class="fas fa-images"></i></div>
+                    <h3>Family Photos Out of the Cloud</h3>
+                    <p>
+                        The cloud storage for the family photos was almost full, and the server I had available was a 2014 laptop.
+                    </p>
+                    <p class="project-frase">
+                        Immich on a 2014 laptop, with the AI running in a virtual machine on another PC and the face recognition measured against Google&#x27;s.
+                    </p>
+                    <div class="project-tags">
+                        <span class="project-tag">Home Server</span>
+                        <span class="project-tag state">In Use</span>
+                    </div>
+                    <div class="project-meta">Immich, Docker, Hyper-V, Python</div>
+                    <span class="project-go">View Project <i class="fas fa-arrow-right"></i></span>
+                </a>
+                <a class="project-card" style="--project-accent: #34d399;" href="oficina-recuperacao-discos-windows.html">
+                    <div class="project-icon"><i class="fas fa-hard-drive"></i></div>
+                    <h3>Reading Linux Disks on Windows, Nothing to Install</h3>
+                    <p>
+                        The photo database was on an ext4 SSD, which Windows cannot read, and the disk holding the library was failing.
+                    </p>
+                    <p class="project-frase">
+                        A read-only ext4 and VHDX reader in pure Python, used to rescue a database from a disk that Windows could not read.
+                    </p>
+                    <div class="project-tags">
+                        <span class="project-tag">Python Tool</span>
+                        <span class="project-tag state">Prototype</span>
+                    </div>
+                    <div class="project-meta">Python</div>
+                    <span class="project-go">View Project <i class="fas fa-arrow-right"></i></span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="portfolio oficina-grupo" id="antigos">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-tag">3 Projects</span>
+                <h2 class="section-title">Old Devices, New Life</h2>
+                <p class="section-subtitle">
+                    Equipment that was sitting in a drawer and is in use again, with notes on how it was done.
+                </p>
+            </div>
+            <div class="projects-grid fade-in">
+                <a class="project-card" style="--project-accent: #e8a33d;" href="oficina-magalhaes-revival.html">
+                    <div class="project-icon"><i class="fas fa-laptop"></i></div>
+                    <h3>Magalhães, 18 Years Later</h3>
+                    <p>
+                        A 2008 Magalhães, a Portuguese school laptop, sat unused: broken disk, 1 GB of memory and a 32-bit processor.
+                    </p>
+                    <p class="project-frase">
+                        A 2008 school laptop with no disk, booting from a USB stick: a media hub on Linux and a video call test on Android.
+                    </p>
+                    <div class="project-tags">
+                        <span class="project-tag">Hardware</span>
+                        <span class="project-tag state">Prototype</span>
+                    </div>
+                    <div class="project-meta">Android-x86, antiX, PowerShell · Magalhães Laptop</div>
+                    <span class="project-go">View Project <i class="fas fa-arrow-right"></i></span>
+                </a>
+                <a class="project-card" style="--project-accent: #e8a33d;" href="oficina-tablet-t560-lineageos.html">
+                    <div class="project-icon"><i class="fas fa-tablet-screen-button"></i></div>
+                    <h3>Changing a Tablet&#x27;s ROM Without Losing the Apps</h3>
+                    <p>
+                        Changing the ROM on my son&#x27;s tablet would erase everything, including the settings and the game progress.
+                    </p>
+                    <p class="project-frase">
+                        Backup and restore of apps with their data over ADB, verified copies on a Wi-Fi that drops, and the way back when the new ROM failed.
+                    </p>
+                    <div class="project-tags">
+                        <span class="project-tag">Scripts</span>
+                        <span class="project-tag state">Archived</span>
+                    </div>
+                    <div class="project-meta">PowerShell, ADB, TWRP · Samsung Galaxy Tab E</div>
+                    <span class="project-go">View Project <i class="fas fa-arrow-right"></i></span>
+                </a>
+                <a class="project-card" style="--project-accent: #e8a33d;" href="oficina-bt.html">
+                    <div class="project-icon"><i class="fab fa-bluetooth-b"></i></div>
+                    <h3>Bluetooth in Dual-Boot</h3>
+                    <p>
+                        A pair of Bluetooth headphones stopped connecting on a laptop with Windows and Ubuntu, first in one system and then in the other.
+                    </p>
+                    <p class="project-frase">
+                        Why headphones stop connecting when you switch operating system, and how to take the key from Ubuntu to Windows.
+                    </p>
+                    <div class="project-tags">
+                        <span class="project-tag">Guide</span>
+                        <span class="project-tag state">Archived</span>
+                    </div>
+                    <div class="project-meta">BlueZ, Windows Registry</div>
+                    <span class="project-go">View Project <i class="fas fa-arrow-right"></i></span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="about oficina-grupo" id="ia">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-tag">2 Projects</span>
+                <h2 class="section-title">AI Tools</h2>
+                <p class="section-subtitle">
+                    Utilities built around the AI assistants I work with every day.
+                </p>
+            </div>
+            <div class="projects-grid fade-in">
+                <a class="project-card" style="--project-accent: #f472b6;" href="oficina-claude-code-ferramentas.html">
+                    <div class="project-icon"><i class="fas fa-comments"></i></div>
+                    <h3>Moving Claude Code Conversations from One System to Another</h3>
+                    <p>
+                        I copied the conversations folder from Ubuntu to Windows and they did not show up: they were on disk, but the program did not see them.
+                    </p>
+                    <p class="project-frase">
+                        An exporter that converts Linux paths to Windows ones and takes the conversations to Claude Desktop, plus backup scripts.
+                    </p>
+                    <div class="project-tags">
+                        <span class="project-tag">Python Tool</span>
+                        <span class="project-tag state">Prototype</span>
+                    </div>
+                    <div class="project-meta">Python, PowerShell</div>
+                    <span class="project-go">View Project <i class="fas fa-arrow-right"></i></span>
+                </a>
+                <a class="project-card" style="--project-accent: #f472b6;" href="oficina-yt-research.html">
+                    <div class="project-icon"><i class="fas fa-magnifying-glass-chart"></i></div>
+                    <h3>YouTube Market Research with an LLM</h3>
+                    <p>
+                        Understanding what is taught and sold in a niche meant watching dozens of hours of video.
+                    </p>
+                    <p class="project-frase">
+                        A script that searches for videos on a topic, reads the transcripts and returns an Excel file with a structured summary of each one.
+                    </p>
+                    <div class="project-tags">
+                        <span class="project-tag">Python Script</span>
+                        <span class="project-tag state">Prototype</span>
+                    </div>
+                    <div class="project-meta">Python, YouTube Data API, OpenRouter</div>
+                    <span class="project-go">View Project <i class="fas fa-arrow-right"></i></span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="portfolio oficina-grupo" id="pessoais">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-tag">2 Projects</span>
+                <h2 class="section-title">Personal Projects</h2>
+                <p class="section-subtitle">
+                    Made for my own use and my family&#x27;s, open to anyone who finds them useful.
+                </p>
+            </div>
+            <div class="projects-grid fade-in">
+                <a class="project-card" style="--project-accent: #fb923c;" href="oficina-um-por-cento.html">
+                    <div class="project-icon"><i class="fas fa-chart-line"></i></div>
+                    <h3>~1%</h3>
+                    <p>
+                        A habit went undone two days in a row with nobody noticing, and the app I tested existed only in English.
+                    </p>
+                    <p class="project-frase">
+                        Identity-based habit tracking in Portuguese, as an installable web app and on Android: each entry is a vote for the person you want to be.
+                    </p>
+                    <div class="project-tags">
+                        <span class="project-tag">Web App and Android</span>
+                        <span class="project-tag state">In Use</span>
+                    </div>
+                    <div class="project-meta">JavaScript, PWA, Google Apps Script</div>
+                    <span class="project-go">View Project <i class="fas fa-arrow-right"></i></span>
+                </a>
+                <a class="project-card" style="--project-accent: #fb923c;" href="oficina-pipo.html">
+                    <div class="project-icon"><i class="fas fa-comment-dots"></i></div>
+                    <h3>Pipo Fala</h3>
+                    <p>
+                        I wanted a speech game for my son in European Portuguese, with no subscriptions, to use at home.
+                    </p>
+                    <p class="project-frase">
+                        A speech game in European Portuguese for small children: Pipo says it slowly, the child repeats and the adult keeps a record.
+                    </p>
+                    <div class="project-tags">
+                        <span class="project-tag">Web App</span>
+                        <span class="project-tag state">Prototype</span>
+                    </div>
+                    <div class="project-meta">HTML, Web Speech API</div>
+                    <span class="project-go">View Project <i class="fas fa-arrow-right"></i></span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-lightbulb"></i>
+                    André Carmo
+                </a>
+                <p>
+                    Electronics and Telecommunications Engineer. Thirty years designing, integrating
+                    and testing systems, today mostly with automation and AI.
+                </p>
+                <div class="social-links">
+                    <a href="https://www.linkedin.com/in/stonedge" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="mailto:geral@andrecarmo.pt" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html#inicio">Home</a></li>
+                    <li><a href="index.html#sobre">About</a></li>
+                    <li><a href="index.html#projetos">Projects</a></li>
+                    <li><a href="oficina.html">Workshop</a></li>
+                    <li><a href="index.html#contacto">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Projects</h4>
+                <ul>
+                    <li><a href="consultoria.html">Automation and AI Consulting</a></li>
+                    <li><a href="https://stonedgeworld.andrecarmo.pt">StonedgeWorld Project</a></li>
+                    <li><a href="/1pc/">~1%</a></li>
+                    <li><a href="oficina.html">Workshop</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="politica-privacidade.html">Privacy Policy</a></li>
+                    <li><a href="politica-privacidade.html#termos">Terms of Service</a></li>
+                    <li><a href="politica-privacidade.html#direitos">GDPR - Your Rights</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 André Carmo. All rights reserved. | VAT (NIF): 217 056 903</p>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Fade in animation on scroll
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Mobile menu toggle
+        document.querySelector('.mobile-menu').addEventListener('click', function() {
+            var navLinks = document.querySelector('.nav-links');
+            var isOpen = navLinks.style.display === 'flex';
+            navLinks.style.display = isOpen ? 'none' : 'flex';
+            navLinks.style.flexDirection = 'column';
+            navLinks.style.position = 'absolute';
+            navLinks.style.top = '100%';
+            navLinks.style.left = '0';
+            navLinks.style.right = '0';
+            navLinks.style.background = 'rgba(0,8,20,0.98)';
+            navLinks.style.padding = '1rem 2rem';
+            navLinks.style.borderBottom = '1px solid rgba(0,212,255,0.2)';
+        });
+    </script>
+    <script src="../cookie-consent.js"></script>
+</body>
+</html>

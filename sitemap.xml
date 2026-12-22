@@ -39,141 +39,417 @@
   </url>
   <url>
     <loc>https://andrecarmo.pt/oficina.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://andrecarmo.pt/oficina.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://andrecarmo.pt/en/oficina.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://andrecarmo.pt/oficina.html"/>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://andrecarmo.pt/en/oficina.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://andrecarmo.pt/oficina.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://andrecarmo.pt/en/oficina.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://andrecarmo.pt/oficina.html"/>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://andrecarmo.pt/oficina-android-hotspot-toolkit.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://andrecarmo.pt/oficina-android-hotspot-toolkit.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://andrecarmo.pt/en/oficina-android-hotspot-toolkit.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://andrecarmo.pt/oficina-android-hotspot-toolkit.html"/>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://andrecarmo.pt/en/oficina-android-hotspot-toolkit.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://andrecarmo.pt/oficina-android-hotspot-toolkit.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://andrecarmo.pt/en/oficina-android-hotspot-toolkit.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://andrecarmo.pt/oficina-android-hotspot-toolkit.html"/>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://andrecarmo.pt/oficina-bt.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://andrecarmo.pt/oficina-bt.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://andrecarmo.pt/en/oficina-bt.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://andrecarmo.pt/oficina-bt.html"/>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://andrecarmo.pt/en/oficina-bt.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://andrecarmo.pt/oficina-bt.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://andrecarmo.pt/en/oficina-bt.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://andrecarmo.pt/oficina-bt.html"/>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://andrecarmo.pt/oficina-claude-code-ferramentas.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://andrecarmo.pt/oficina-claude-code-ferramentas.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://andrecarmo.pt/en/oficina-claude-code-ferramentas.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://andrecarmo.pt/oficina-claude-code-ferramentas.html"/>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://andrecarmo.pt/en/oficina-claude-code-ferramentas.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://andrecarmo.pt/oficina-claude-code-ferramentas.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://andrecarmo.pt/en/oficina-claude-code-ferramentas.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://andrecarmo.pt/oficina-claude-code-ferramentas.html"/>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://andrecarmo.pt/oficina-gestor-wifi.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://andrecarmo.pt/oficina-gestor-wifi.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://andrecarmo.pt/en/oficina-gestor-wifi.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://andrecarmo.pt/oficina-gestor-wifi.html"/>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://andrecarmo.pt/en/oficina-gestor-wifi.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://andrecarmo.pt/oficina-gestor-wifi.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://andrecarmo.pt/en/oficina-gestor-wifi.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://andrecarmo.pt/oficina-gestor-wifi.html"/>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://andrecarmo.pt/oficina-immich-caseiro.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://andrecarmo.pt/oficina-immich-caseiro.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://andrecarmo.pt/en/oficina-immich-caseiro.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://andrecarmo.pt/oficina-immich-caseiro.html"/>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://andrecarmo.pt/en/oficina-immich-caseiro.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://andrecarmo.pt/oficina-immich-caseiro.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://andrecarmo.pt/en/oficina-immich-caseiro.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://andrecarmo.pt/oficina-immich-caseiro.html"/>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://andrecarmo.pt/oficina-legendas-pt.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://andrecarmo.pt/oficina-legendas-pt.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://andrecarmo.pt/en/oficina-legendas-pt.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://andrecarmo.pt/oficina-legendas-pt.html"/>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://andrecarmo.pt/en/oficina-legendas-pt.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://andrecarmo.pt/oficina-legendas-pt.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://andrecarmo.pt/en/oficina-legendas-pt.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://andrecarmo.pt/oficina-legendas-pt.html"/>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://andrecarmo.pt/oficina-leitor-infantil.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://andrecarmo.pt/oficina-leitor-infantil.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://andrecarmo.pt/en/oficina-leitor-infantil.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://andrecarmo.pt/oficina-leitor-infantil.html"/>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://andrecarmo.pt/en/oficina-leitor-infantil.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://andrecarmo.pt/oficina-leitor-infantil.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://andrecarmo.pt/en/oficina-leitor-infantil.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://andrecarmo.pt/oficina-leitor-infantil.html"/>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://andrecarmo.pt/oficina-magalhaes-revival.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://andrecarmo.pt/oficina-magalhaes-revival.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://andrecarmo.pt/en/oficina-magalhaes-revival.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://andrecarmo.pt/oficina-magalhaes-revival.html"/>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://andrecarmo.pt/en/oficina-magalhaes-revival.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://andrecarmo.pt/oficina-magalhaes-revival.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://andrecarmo.pt/en/oficina-magalhaes-revival.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://andrecarmo.pt/oficina-magalhaes-revival.html"/>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://andrecarmo.pt/oficina-netwidget.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://andrecarmo.pt/oficina-netwidget.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://andrecarmo.pt/en/oficina-netwidget.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://andrecarmo.pt/oficina-netwidget.html"/>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://andrecarmo.pt/en/oficina-netwidget.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://andrecarmo.pt/oficina-netwidget.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://andrecarmo.pt/en/oficina-netwidget.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://andrecarmo.pt/oficina-netwidget.html"/>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://andrecarmo.pt/oficina-pipo.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://andrecarmo.pt/oficina-pipo.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://andrecarmo.pt/en/oficina-pipo.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://andrecarmo.pt/oficina-pipo.html"/>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://andrecarmo.pt/en/oficina-pipo.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://andrecarmo.pt/oficina-pipo.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://andrecarmo.pt/en/oficina-pipo.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://andrecarmo.pt/oficina-pipo.html"/>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://andrecarmo.pt/oficina-pxe-autoinstall-windows.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://andrecarmo.pt/oficina-pxe-autoinstall-windows.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://andrecarmo.pt/en/oficina-pxe-autoinstall-windows.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://andrecarmo.pt/oficina-pxe-autoinstall-windows.html"/>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://andrecarmo.pt/en/oficina-pxe-autoinstall-windows.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://andrecarmo.pt/oficina-pxe-autoinstall-windows.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://andrecarmo.pt/en/oficina-pxe-autoinstall-windows.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://andrecarmo.pt/oficina-pxe-autoinstall-windows.html"/>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://andrecarmo.pt/oficina-recuperacao-discos-windows.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://andrecarmo.pt/oficina-recuperacao-discos-windows.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://andrecarmo.pt/en/oficina-recuperacao-discos-windows.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://andrecarmo.pt/oficina-recuperacao-discos-windows.html"/>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://andrecarmo.pt/en/oficina-recuperacao-discos-windows.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://andrecarmo.pt/oficina-recuperacao-discos-windows.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://andrecarmo.pt/en/oficina-recuperacao-discos-windows.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://andrecarmo.pt/oficina-recuperacao-discos-windows.html"/>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://andrecarmo.pt/oficina-rede-casa-hotspot.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://andrecarmo.pt/oficina-rede-casa-hotspot.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://andrecarmo.pt/en/oficina-rede-casa-hotspot.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://andrecarmo.pt/oficina-rede-casa-hotspot.html"/>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://andrecarmo.pt/en/oficina-rede-casa-hotspot.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://andrecarmo.pt/oficina-rede-casa-hotspot.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://andrecarmo.pt/en/oficina-rede-casa-hotspot.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://andrecarmo.pt/oficina-rede-casa-hotspot.html"/>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://andrecarmo.pt/oficina-rockchip-projector-tweaks.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://andrecarmo.pt/oficina-rockchip-projector-tweaks.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://andrecarmo.pt/en/oficina-rockchip-projector-tweaks.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://andrecarmo.pt/oficina-rockchip-projector-tweaks.html"/>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://andrecarmo.pt/en/oficina-rockchip-projector-tweaks.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://andrecarmo.pt/oficina-rockchip-projector-tweaks.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://andrecarmo.pt/en/oficina-rockchip-projector-tweaks.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://andrecarmo.pt/oficina-rockchip-projector-tweaks.html"/>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://andrecarmo.pt/oficina-smarttube-sync.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://andrecarmo.pt/oficina-smarttube-sync.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://andrecarmo.pt/en/oficina-smarttube-sync.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://andrecarmo.pt/oficina-smarttube-sync.html"/>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://andrecarmo.pt/en/oficina-smarttube-sync.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://andrecarmo.pt/oficina-smarttube-sync.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://andrecarmo.pt/en/oficina-smarttube-sync.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://andrecarmo.pt/oficina-smarttube-sync.html"/>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://andrecarmo.pt/oficina-stonedgelink.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://andrecarmo.pt/oficina-stonedgelink.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://andrecarmo.pt/en/oficina-stonedgelink.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://andrecarmo.pt/oficina-stonedgelink.html"/>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://andrecarmo.pt/en/oficina-stonedgelink.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://andrecarmo.pt/oficina-stonedgelink.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://andrecarmo.pt/en/oficina-stonedgelink.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://andrecarmo.pt/oficina-stonedgelink.html"/>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://andrecarmo.pt/oficina-sync-stonedge.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://andrecarmo.pt/oficina-sync-stonedge.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://andrecarmo.pt/en/oficina-sync-stonedge.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://andrecarmo.pt/oficina-sync-stonedge.html"/>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://andrecarmo.pt/en/oficina-sync-stonedge.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://andrecarmo.pt/oficina-sync-stonedge.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://andrecarmo.pt/en/oficina-sync-stonedge.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://andrecarmo.pt/oficina-sync-stonedge.html"/>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://andrecarmo.pt/oficina-tablet-t560-lineageos.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://andrecarmo.pt/oficina-tablet-t560-lineageos.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://andrecarmo.pt/en/oficina-tablet-t560-lineageos.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://andrecarmo.pt/oficina-tablet-t560-lineageos.html"/>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://andrecarmo.pt/en/oficina-tablet-t560-lineageos.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://andrecarmo.pt/oficina-tablet-t560-lineageos.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://andrecarmo.pt/en/oficina-tablet-t560-lineageos.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://andrecarmo.pt/oficina-tablet-t560-lineageos.html"/>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://andrecarmo.pt/oficina-tv.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://andrecarmo.pt/oficina-tv.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://andrecarmo.pt/en/oficina-tv.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://andrecarmo.pt/oficina-tv.html"/>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://andrecarmo.pt/en/oficina-tv.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://andrecarmo.pt/oficina-tv.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://andrecarmo.pt/en/oficina-tv.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://andrecarmo.pt/oficina-tv.html"/>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://andrecarmo.pt/oficina-um-por-cento.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://andrecarmo.pt/oficina-um-por-cento.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://andrecarmo.pt/en/oficina-um-por-cento.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://andrecarmo.pt/oficina-um-por-cento.html"/>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://andrecarmo.pt/en/oficina-um-por-cento.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://andrecarmo.pt/oficina-um-por-cento.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://andrecarmo.pt/en/oficina-um-por-cento.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://andrecarmo.pt/oficina-um-por-cento.html"/>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://andrecarmo.pt/oficina-yt-research.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://andrecarmo.pt/oficina-yt-research.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://andrecarmo.pt/en/oficina-yt-research.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://andrecarmo.pt/oficina-yt-research.html"/>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://andrecarmo.pt/en/oficina-yt-research.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://andrecarmo.pt/oficina-yt-research.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://andrecarmo.pt/en/oficina-yt-research.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://andrecarmo.pt/oficina-yt-research.html"/>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://andrecarmo.pt/oficina-ytaudio.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://andrecarmo.pt/oficina-ytaudio.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://andrecarmo.pt/en/oficina-ytaudio.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://andrecarmo.pt/oficina-ytaudio.html"/>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://andrecarmo.pt/en/oficina-ytaudio.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://andrecarmo.pt/oficina-ytaudio.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://andrecarmo.pt/en/oficina-ytaudio.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://andrecarmo.pt/oficina-ytaudio.html"/>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://andrecarmo.pt/presenca-digital.html</loc>
