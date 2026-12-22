@@ -3,7 +3,7 @@
 (function () {
   'use strict';
 
-  const VERSAO = '0.2.1';
+  const VERSAO = '0.2.2';
   const CHAVE = 'umporcento.v1';
   const HORA_SAGRADA = 'Hora sagrada';
   const DIAS = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
@@ -286,16 +286,16 @@
   function painelInstalar() {
     const p = el('div', null);
     p.append(el('div', { class: 'cab' }, el('h2', null, 'Instalar no telemóvel'), el('button', { class: 'btn sec peq', onclick: fecharModal }, 'Fechar')));
-    p.append(el('p', null, 'Há duas formas. A primeira chega hoje; a segunda é a app Android completa, com lembretes.'));
-    p.append(el('h3', null, '1. Versão web, a partir do Chrome'));
+    p.append(el('p', null, 'A versão web instala-se a partir do Chrome, abre em ecrã inteiro e funciona sem rede.'));
+    p.append(el('h3', null, 'Versão web, a partir do Chrome'));
     p.append(el('ol', null,
       el('li', null, 'Abre andrecarmo.pt/1pc no Chrome do telemóvel (não no browser do WhatsApp nem no Mi Browser).'),
       el('li', null, 'Toca nos três pontos (menu) no canto superior direito.'),
       el('li', null, 'Toca em "Instalar aplicação" ou, se não aparecer, "Adicionar ao ecrã principal". Confirma.'),
       el('li', null, 'Fecha o Chrome e abre o ~1% a partir do ícone no ecrã inicial. Abre em ecrã inteiro e funciona sem rede.')));
     p.append(el('p', { class: 'quieto' }, 'Se o menu não mostrar nenhuma das duas opções, atualiza o Chrome na Play Store e volta a abrir a página.'));
-    p.append(el('h3', { style: 'margin-top:12px' }, '2. App Android (APK)'));
-    p.append(el('p', null, 'No GitHub, repositório um-por-cento, separador Actions, último run "Android APK": secção Artifacts, ficheiro um-por-cento-apk (zip com o .apk). Descarrega no telemóvel, abre o .apk e permite a instalação. Quando existir uma Release, o .apk fica em Releases com link direto.'));
+    p.append(el('h3', { style: 'margin-top:12px' }, 'App Android (APK)'));
+    p.append(el('p', null, 'A app Android acrescenta lembretes e vibração. Ainda não tem descarga pública.'));
     return p;
   }
 
