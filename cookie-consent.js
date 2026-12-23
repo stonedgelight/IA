@@ -1,6 +1,10 @@
 /**
  * RGPD/GDPR Cookie Consent — André Carmo
  * Carrega o Google Analytics apenas após consentimento explícito.
+ *
+ * Contactos medidos (só com consentimento, sem dados pessoais):
+ *   generate_lead  formulário enviado com sucesso (as páginas chamam window.acEvento)
+ *   contact_click  clique em WhatsApp, telefone ou email
  */
 (function () {
   var GA_ID = 'G-FX2QGJ6GJ1';
@@ -19,6 +23,21 @@
     gtag('js', new Date());
     gtag('config', GA_ID, { anonymize_ip: true });
   }
+
+  function evento(nome, dados) {
+    if (window.gtag) window.gtag('event', nome, dados);
+  }
+  window.acEvento = evento;
+
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    var href = a.getAttribute('href');
+    var meio = /wa\.me|whatsapp\.com|^whatsapp:/.test(href) ? 'whatsapp'
+      : href.indexOf('tel:') === 0 ? 'telefone'
+      : href.indexOf('mailto:') === 0 ? 'email' : '';
+    if (meio) evento('contact_click', { method: meio });
+  });
 
   function hideBar() {
     var bar = document.getElementById('cc-bar');

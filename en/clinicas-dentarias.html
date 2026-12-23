@@ -904,6 +904,7 @@ flowchart TD
     fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } })
       .then(response => {
         if (response.ok) {
+            if (window.acEvento) acEvento('generate_lead', { method: 'formulario' });
           form.querySelectorAll('.form-group, #submitBtn').forEach(el => el.style.display = 'none');
           successMsg.style.display = 'block';
         } else { throw new Error('Error'); }
